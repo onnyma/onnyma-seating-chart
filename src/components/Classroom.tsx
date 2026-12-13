@@ -8,7 +8,7 @@ export function Classroom() {
               학생 시점
             </button>
             <button id="teacherView" aria-pressed="false">
-              강사 시점
+              선생님 시점
             </button>
           </div>
           <div className="history" id="editHistory" hidden>

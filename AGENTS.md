@@ -11,7 +11,7 @@
 - 배치 규칙은 src/domain/planner.ts, 정렬은 ordered.ts, 교실 초기화는 room.ts, 명단 파싱은 roster.ts를 수정한다. 이 모듈에서 DOM이나 저장소에 접근하지 않는다. Node 테스트에서 직접 불러오는 모듈은 타입 전용 import와 .ts 확장자를 사용한다.
 - 저장 계약은 src/domain/model.ts의 Snapshot v1이다. 변경 시 기존 JSON 가져오기와 두 localStorage 키의 호환성을 테스트한다. 저장된 기록을 임의로 삭제하지 않는다.
 - 화면은 src/components의 TSX에서 구성한다. Controller가 마운트된 뒤 src/browser/controller.ts가 이벤트를 연결한다. 필드 ID 변경 시 dom.ts와 관련 바인딩도 같이 확인한다. 전역 리스너, 타이머, 옵저버는 언마운트 때 해제한다.
-- 좌석 버튼은 browser/map.ts에서 생성한다. 같은 노드를 React와 직접 DOM 조작으로 중복 관리하지 않는다. 학생 시점을 기준으로 저장한 통로와 좌석은 강사 시점에서 반전된다.
+- 좌석 버튼은 browser/map.ts에서 생성한다. 같은 노드를 React와 직접 DOM 조작으로 중복 관리하지 않는다. 학생 시점을 기준으로 저장한 통로와 좌석은 선생님 시점에서 반전된다.
 - 스타일 적용 순서는 app/layout.tsx에서 확인한다. 950px 이하의 모바일 설정 패널, 가로 화면, 인쇄 레이아웃을 함께 확인한다.
 - public의 버전 고정 자산을 교체하면 참조 경로와 public/sw.js 캐시 버전을 변경한다. 라이선스 고지를 유지한다.
 
