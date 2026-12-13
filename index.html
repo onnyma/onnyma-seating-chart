@@ -1,0 +1,3053 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <link rel="preload" href="./pretendard-v1.woff2" as="font" type="font/woff2" crossorigin>
+    <title>자리 배치도</title>
+    <style>@font-face {
+  font-family: 'Pretendard';
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  src: url('./pretendard-v1.woff2') format('woff2');
+}
+:root {
+  --paper: #fff;
+  --base: #efefef;
+  --soft: #fafafa;
+  --ink: #1e1e1e;
+  --sub: #626262;
+  --rule: #d7d7d7;
+  --green: #016837;
+  --accent: #016837;
+  --gold: #f3b619;
+  --line: #b4b4b4;
+  --desk: #fff;
+  --fill: #fffae6;
+  --text-secondary: var(--sub);
+  --pad: clamp(16px, 2.3vw, 40px);
+}
+
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body,
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+body {
+  font:
+    14px/1.5 'Pretendard',
+    sans-serif;
+  background: var(--base);
+  color: var(--ink);
+  letter-spacing: -0.025em;
+  word-break: keep-all;
+}
+input,
+textarea,
+button,
+select {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  accent-color: var(--accent);
+}
+button,
+summary,
+select,
+input[type='checkbox'] {
+  cursor: pointer;
+}
+button {
+  background: none;
+  border: 1px solid transparent;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 4px;
+}
+button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+button:enabled:hover,
+summary:hover {
+  background: var(--soft);
+  color: var(--accent);
+}
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+header,
+nav,
+.bar,
+.tools,
+.modes,
+.sheetFoot,
+.legend,
+.toggle,
+dialog > div {
+  display: flex;
+  align-items: center;
+}
+header {
+  height: 68px;
+  background: var(--gold);
+  color: var(--green);
+  padding-right: var(--pad);
+}
+.logo {
+  background: var(--gold);
+  color: var(--green);
+  font: bold 23px/68px 'Pretendard', sans-serif;
+  letter-spacing: -2px;
+  padding: 0 28px;
+}
+h1 {
+  font-size: 19px;
+  margin-left: 24px;
+  letter-spacing: -0.04em;
+}
+nav {
+  margin-left: auto;
+  gap: 8px;
+}
+nav button {
+  color: var(--green);
+}
+#workspace {
+  display: grid;
+  grid-template-columns: clamp(290px, 23vw, 360px) minmax(0, 1fr);
+  height: calc(100dvh - 68px);
+}
+main,
+aside {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+main {
+  background: radial-gradient(var(--rule) 0.8px, transparent 0.9px) 0 0/16px 16px;
+}
+.tools,
+.bar {
+  height: 68px;
+  flex: none;
+  border-bottom: 1px solid var(--rule);
+  background: var(--paper);
+  padding: 0 var(--pad);
+  gap: 8px;
+}
+.modes {
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  padding: 2px;
+}
+.modes button {
+  padding: 6px 15px;
+}
+.modes [aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--paper);
+}
+
+.drawing {
+  flex: 1;
+  min-height: 0;
+  padding: var(--pad);
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+}
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 0 var(--pad);
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) 60px;
+}
+
+.sheetFoot {
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--sub);
+}
+
+.sheetFoot {
+  border-top: 1px solid var(--rule);
+}
+#count {
+  color: var(--accent);
+  font-size: 14px;
+}
+#plan {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: clamp(10px, 3vh, 32px);
+  container-type: inline-size;
+  padding: 10px 0 10px 24px;
+  min-height: 0;
+}
+.front,
+.rear {
+  display: grid;
+  align-items: stretch;
+  flex: none;
+  font-size: clamp(11px, 1vw, 16px);
+  text-align: center;
+  font-weight: 700;
+}
+.front {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2%;
+}
+.front > *,
+.rear {
+  display:grid; place-items:center; word-break:keep-all;
+  padding: clamp(6px, 1.3vh, 14px) 0;
+}
+.front span {
+  background: var(--green);
+  color: white;
+}
+.front strong {
+  grid-column: 2;
+  background: var(--green);
+  color: white;
+}
+.rear {
+  width:32%;
+  align-self:center;
+  border: 1px solid var(--line);
+  background: var(--soft);
+  color: var(--sub);
+}
+.teacher .front {
+  order: 2;
+}
+.teacher .rear {
+  order: -1;
+}
+.gridarea {
+  position: relative;
+  min-height: 0;
+  flex: 0 1 var(--grid-height);
+  margin-top: 18px;
+}
+#seatContainer,
+#colLabels,
+#rowLabels {
+  display: grid;
+  position: absolute;
+  inset: 0;
+  gap: var(--gy) var(--gx);
+  grid-template-columns: var(--cols);
+  grid-template-rows: var(--rows);
+}
+#colLabels,
+#rowLabels {
+  color: var(--sub);
+  font: 11px 'Pretendard', sans-serif;
+  place-items: center;
+}
+#colLabels {
+  top: -20px;
+  bottom: auto;
+  grid-template-rows: 14px;
+}
+#rowLabels {
+  left: -26px;
+  right: auto;
+  grid-template-columns: 19px;
+}
+.seat {
+  container-type: size;
+  position: relative;
+  padding: 0;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 3cqh;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--desk);
+  font-variant-numeric: tabular-nums;
+  transition: background 0.15s;
+}
+
+.seat.confirmed {
+  background: var(--fill);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.seat[data-team] {
+  background: var(--tint);
+  color: #1e1e1e;
+  border-color: #797979;
+}
+.seat > span {
+  max-width: 98%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.13;
+  font-size: min(16px, 23cqw, 32cqh);
+}
+.seat .number {
+  font: bold min(14px, 25cqw, 27cqh) 'Pretendard', sans-serif;
+}
+.seat .team {
+  font-size: min(12px, 20cqw, 21cqh);
+}
+.seat[data-team] .number {
+  font-size: min(13px, 22cqw, 20cqh);
+}
+.seat[data-team] .name {
+  font-size: min(16px, 24cqw, 27cqh);
+}
+.seat.disabled {
+  border: 1px dashed var(--line);
+  color: var(--sub);
+  background: var(--soft);
+}
+.seat.disabled:after,
+.legend span:nth-child(2):before {
+  content: '×';
+  font-weight: 400;
+}
+.seat.disabled:after {
+  font-size: min(25px, 52cqh, 58cqw);
+}
+.seat.pillar,
+.seat.vacant {
+  border-color: transparent;
+  background: none;
+}
+.seat.pillar:after,
+.legend span:nth-child(3):before {
+  content: '';
+  border: 3px solid var(--sub);
+  height: min(60cqw, 55cqh);
+  aspect-ratio: 1;
+}
+.seat.vacant:after {
+  display: none;
+}
+.seat:enabled:hover,
+.seat.selected {
+  outline: 2px solid var(--gold);
+  background: #fff0bd;
+  color: #1e1e1e;
+}
+.legend {
+  gap: 16px;
+}
+.legend span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.legend span:before {
+  content: '';
+  display: grid;
+  place-content: center;
+  width: 15px;
+  height: 11px;
+  border: 1px solid var(--line);
+}
+.legend span:nth-child(2):before {
+  border-style: dashed;
+}
+.legend span:nth-child(3):before {
+  width: 9px;
+  height: 9px;
+  border-width: 2px;
+}
+.legend span:last-child:before {
+  border-style: dotted;
+}
+aside {
+  background: var(--paper);
+  border-right: 1px solid var(--rule);
+}
+.bar,
+.scroll,
+.actions {
+  padding-inline: var(--pad);
+}
+.bar h2 {
+  font-size: 17px;
+  flex: 1;
+}
+#reset {
+  color: var(--sub);
+  padding: 5px;
+}
+.scroll {
+  overflow: auto;
+  flex: 1;
+}
+.scroll section {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--rule);
+  display: grid;
+  gap: 12px;
+}
+h3 {
+  font-size: 15px;
+}
+em {
+  font: 600 12px 'Pretendard', sans-serif;
+  color: var(--accent);
+  margin-right: 10px;
+}
+.trio {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+aside label,
+summary {
+  font-size: 13px;
+  font-weight: 500;
+  display: block;
+}
+input:not([type='checkbox']),
+textarea,
+select {
+  display: block;
+  width: 100%;
+  background: var(--soft);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 8px;
+  margin-top: 5px;
+  min-width: 0;
+  font-size: 14px;
+}
+textarea {
+  resize: vertical;
+}
+small,
+#teamStatus {
+  display: block;
+  color: var(--sub);
+  font-size: 12px;
+}
+.scroll label + small {
+  margin-top: -7px;
+}
+summary {
+  border-bottom: 1px solid var(--rule);
+  padding: 0 0 10px;
+}
+#rosterSize {
+  float: right;
+  font-weight: 700;
+  color: var(--accent);
+}
+.toggle {
+  display: flex;
+  justify-content: space-between;
+  cursor: pointer;
+}
+.toggle input {
+  appearance: none;
+  width: 35px;
+  height: 20px;
+  border-radius: 20px;
+  margin: 0;
+  background: var(--line);
+  padding: 3px;
+}
+.toggle input:before {
+  content: '';
+  display: block;
+  width: 14px;
+  height: 14px;
+  background: white;
+  border-radius: 50%;
+}
+.toggle input:checked {
+  background: var(--accent);
+}
+.toggle input:checked:before {
+  transform: translateX(15px);
+}
+#teamFields {
+  display: grid;
+  gap: 10px;
+}
+.actions {
+  border-top: 1px solid var(--rule);
+  padding-block: 16px;
+}
+.actions > div {
+  display: flex;
+  gap: 8px;
+}
+.actions button,
+dialog button {
+  border-color: var(--rule);
+  flex: 1;
+  padding: 9px 5px;
+}
+#btnGenerate {
+  background: var(--green);
+  color: white;
+  border: none;
+  width: 100%;
+  padding: 13px;
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 9px;
+}
+#btnGenerate:hover {
+  background: #004e29;
+}
+dialog {
+  color: inherit;
+  background: var(--paper);
+  width: min(420px, 94vw);
+  border: 1px solid var(--line);
+  padding: 24px;
+  border-radius: 8px;
+  max-height: 90dvh;
+  overflow-wrap: anywhere;
+}
+dialog::backdrop,
+#shade {
+  background: #1e1e1e88;
+}
+dialog p,
+dialog small,
+dialog h4 {
+  margin: 14px 0;
+}
+dialog > div {
+  gap: 8px;
+}
+dialog .accent,
+dialog .btn-primary {
+  background: var(--green);
+  color: white;
+}
+#records {
+  width: min(570px, 94vw);
+}
+#recordList,
+#recordNote {
+  display: block;
+}
+#recordList > div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 12px 0;
+  border-top: 1px solid var(--rule);
+}
+#recordList > div > div {
+  flex: 1 1 180px;
+}
+#recordList button,
+.recActions h3 + button {
+  flex: 0 0 auto;
+  padding: 7px;
+}
+#records input {
+  margin-bottom: 10px;
+}
+#recordList small {
+  margin: 4px 0;
+}
+#shade {display:none}
+.mobile {
+  display: none;
+}
+@media (max-width: 950px) {
+  .mobile {
+    display: inline-block;
+  }
+  #workspace {
+    display: flex;
+    height: calc(100dvh - 52px);
+  }
+  main {
+    width: 100%;
+  }
+  aside {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 5;
+    width: min(360px, 94vw);
+    display: none;
+  }
+  aside.active {
+    display: flex;
+  }
+  #shade {
+    display:block;
+    position: fixed;
+    inset: 0;
+    z-index: 4;
+  }
+  header {
+    height: 52px;
+  }
+  .logo {
+    font-size: 20px;
+    padding: 0 12px;
+    line-height: 52px;
+  }
+  h1 {
+    font-size: 14px;
+    margin-left: 10px;
+  }
+  nav {
+    gap: 1px;
+  }
+  nav button {
+    font-size: 12px;
+    padding: 6px;
+  }
+  .tools {
+    height: 54px;
+  }
+  .sheet {
+    grid-template-rows: minmax(0, 1fr) 46px;
+  }
+}
+@media (max-width: 620px) {
+  :root {
+    --pad: 9px;
+  }
+
+  nav button {
+    padding: 4px;
+    font-size: 11px;
+  }
+  .tools,
+  .legend {
+    gap: 5px;
+  }
+  .modes button,
+  .tools button {
+    font-size: 11px;
+    padding: 5px 7px;
+  }
+
+  #plan {
+    padding-left: 12px;
+  }
+  .front,
+  .rear {
+    font-size: 10px;
+  }
+  #rowLabels {
+    left: -16px;
+    grid-template-columns: 14px;
+  }
+  #colLabels,
+  #rowLabels {
+    font-size: 9px;
+  }
+  .legend span {
+    gap: 3px;
+  }
+  .legend span:before {
+    width: 9px;
+    height: 8px;
+  }
+  .sheetFoot,
+  #count {
+    font-size: 10px;
+  }
+}
+@media (max-height: 550px) {
+  .sheetFoot {
+    display: none;
+  }
+  .sheet {
+    grid-template-rows: minmax(0, 1fr);
+  }
+  #plan {
+    gap: 5px;
+  }
+  .front > *,
+  .rear {
+    padding: 2px;
+  }
+  .tools {
+    height: 42px;
+  }
+  .drawing {
+    padding-block: 5px;
+  }
+}
+@page {
+  size: A4 landscape;
+  margin: 10mm;
+}
+@media print {
+  * {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  body {
+    --paper: white;
+    --base: white;
+    --soft: #fafafa;
+    --line: #b4b4b4;
+    --ink: #1e1e1e;
+    --sub: #626262;
+    --rule: #d7d7d7;
+    --accent: #016837;
+    --fill: #fffae6;
+    --desk: white;
+    color-scheme: light;
+  }
+  aside,
+  aside.active,
+  nav,
+  .tools,
+  dialog,
+  #shade {
+    display: none !important;
+  }
+  header {
+    height: 15mm;
+  }
+  .logo {
+    font-size: 26px;
+    line-height: 15mm;
+  }
+  #workspace,
+  main,
+  .drawing {
+    height: 173mm;
+    display: block;
+    padding: 0;
+  }
+  .sheet {
+    height: 100%;
+    grid-template-rows: minmax(0, 1fr) 12mm;
+  }
+  .seat {
+    outline: none !important;
+  }
+}
+.seat {
+  gap: 0;
+}
+.seat > span {
+  flex: none;
+}
+@media screen and (max-width: 620px) {
+  .gridarea {
+    flex-basis: min(46vh, calc(var(--grid-height) * 1.95));
+  }
+  .seat .name {
+    font-size: min(29cqw, 26cqh);
+  }
+  .seat .number {
+    font-size: min(29cqw, 24cqh);
+  }
+  .seat[data-team] .team {
+    font-size: min(24cqw, 20cqh);
+  }
+}
+
+.viewpoint {
+  margin-right: auto;
+}
+@media (max-width: 390px) {
+  .tools {
+    gap: 3px;
+    padding-inline: var(--pad);
+  }
+  .tools button {
+    padding: 6px 4px;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 340px) {
+  .tools button {
+    font-size: 10px;
+    padding-inline: 3px;
+  }
+}
+
+.history {
+  display: flex;
+  align-items: center;
+}
+.history .step {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  color: var(--accent);
+}
+#redoSwap svg {
+  transform: scaleX(-1);
+}
+#rule,
+#shape {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-inline: 8px 30px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5L6 6.5 11 1.5' stroke='%233D3D3D' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+}
+@media (max-width: 360px) {
+  .history .step {
+    width: 28px;
+  }
+}
+header .logo { margin: 0; white-space: nowrap; letter-spacing: -.04em; }
+#controlPanel h3, #controlPanel h3 em { font-size: 16px; }
+#controlPanel :is(label,summary,textarea,select,input:not([type=checkbox])) { font-size: 15px; }
+#controlPanel :is(small,#teamStatus) { font-size: 13px; line-height: 1.45; }
+#controlPanel .trio label { min-width: 0; }
+@media (max-width: 550px) {
+  header .logo { font-size: clamp(14px, 4.2vw, 20px); padding: 0 8px; }
+  nav button { white-space: nowrap; padding-inline: 4px; }
+}
+header .logo { padding-inline: var(--pad) 0; }
+
+#exportBtn, #openRecords { background: var(--green); color: white; border-color: var(--green); }
+#exportBtn:hover, #openRecords:hover { background: #004e29; }
+#rosterSize { float: none; margin-left: 6px; font-size: 13px; }
+#names { margin-top: 0; }
+.cycle { display:flex; align-items:center; gap:7px; white-space:nowrap; }
+.cycle b { color:var(--green); margin-right:5px; }
+.legend { gap:7px; }
+.legend span:not(:last-child)::after { content:"→"; }
+@media screen and (max-width:620px) {
+  .cycle, .legend, .legend span { gap:3px; }
+  .cycle b { margin:0; }
+}
+@media screen and (max-width:470px) {
+  .sheetFoot { flex-direction:column; justify-content:center; gap:4px; }
+}
+@media print {
+  .cycle > :not(.legend) { display:none; }
+  .legend span:not(:last-child)::after { content:none; }
+}
+.tools { position:relative; }
+#toast {
+  position:fixed; top:max(12px,env(safe-area-inset-top)); left:50%; transform:translateX(-50%);
+  width:max-content; max-width:calc(100vw - 24px); z-index:6; display:flex; align-items:center;
+  gap:10px; padding:9px 7px 9px 16px; border:1px solid #c4dacb; border-radius:14px;
+  color:var(--green); background:#f3fbf5; box-shadow:0 5px 18px #173e2724;
+  font-size:15px; font-weight:600; line-height:1.45; word-break:keep-all; pointer-events:none;
+}
+#toast svg {flex:none}
+#swapNotice small {display:block; color:#35654b; font-size:13px; font-weight:400}
+#dismissToast {pointer-events:auto; width:34px; height:34px; padding:0; display:grid; place-items:center; flex:none; color:inherit}
+#dismissToast:hover {background:#dcefe2}
+@media (max-width:470px) {
+  #toast {font-size:14px; gap:6px; padding:8px 4px 8px 10px}
+  #swapNotice small {font-size:12px}
+}
+@media print {#toast {display:none}}
+.trio {grid-template-columns:repeat(2,minmax(0,1fr))}
+nav {position:relative}
+#exportBtn {border:1px solid var(--green); margin-inline:0}
+.exportWrap {position:relative}
+#exportList {position:absolute; left:0; width:max-content; top:calc(100% + 6px); padding:5px; border:1px solid var(--rule); border-radius:8px; background:white; box-shadow:0 5px 16px #0002; z-index:4}
+#exportList button {display:block; width:100%; padding:11px 18px; text-align:left; white-space:nowrap; font-size:14px}
+#capacity {margin:0 0 10px; text-align:center; font-size:14px; font-weight:600; color:var(--green); line-height:1.5; word-break:keep-all}
+#capacity[data-level=extra] {color:#925200}
+#capacity[data-level=error] {color:#af281d}
+#btnGenerate {margin-bottom:0}
+#resetDialog label {display:flex; align-items:center; gap:8px; padding:12px; margin-top:9px; border:1px solid var(--rule); border-radius:6px; cursor:pointer}
+#resetDialog label:has(:checked) {border-color:var(--green); background:#f0faf4}
+#resetDialog input {margin:0; width:16px; height:16px; flex:none; padding:0; accent-color:var(--green)}
+#resetDialog small {margin:4px 0 0; line-height:1.45; font-size:13px}
+#resetError {color:#ad2319}
+@media screen and (max-width:550px) {
+  .tools .modes button {padding:7px 5px; white-space:nowrap}
+  nav button {font-size:11px}
+  #exportBtn {margin-right:4px}
+}
+@media screen and (max-width:390px) {
+  header {flex-wrap:wrap; height:80px; padding-inline:var(--pad)}
+  header .logo {line-height:34px; width:100%; padding:0; font-size:17px}
+  nav {margin:0; width:100%; gap:5px}
+  nav button {font-size:12px; padding:6px 10px}
+  #settings {margin-left:auto}
+  #workspace {height:calc(100dvh - 80px)}
+  .tools .modes button {padding-inline:3px; font-size:10px}
+  .history .step {width:26px}
+}
+dialog .dialogClose {position:absolute; top:14px; right:14px; width:40px; height:40px; display:grid; place-items:center; padding:0; border:0; color:var(--green); font-size:13px}
+dialog > h3, #recTitle, #confirmText {padding-right:58px; line-height:1.45; word-break:keep-all}
+dialog > h3, #records > .recActions:first-of-type {margin:0 0 26px}
+#confirmText {margin:0 0 26px}
+#records > .recActions:first-of-type + p, dialog > h3 + p, #resetDialog > h3 + label {margin-top:0}
+@media screen {
+:root{--green:#006b46;--accent:var(--green);--ink:#162a24;--sub:#606e69;--rule:#dfe5e3;--soft:#f2f4f5;--line:#c5cfcb;--gold:#ffcc43;--fill:#e7f6ed;--pad:clamp(18px,2vw,32px)}
+body{background:radial-gradient(ellipse at 100% 0,#fff4cc,transparent 34%),radial-gradient(ellipse at 28% 0,#dcf3e9,transparent 45%),#f1f3f6;color:var(--ink);-webkit-font-smoothing:antialiased}
+header,dialog,#toast,#exportList{background:rgba(255,255,255,.78);backdrop-filter:blur(26px) saturate(160%);-webkit-backdrop-filter:blur(26px) saturate(160%)}
+header{border-bottom:1px solid #132d2012;position:relative;z-index:4}
+header .logo{display:flex;align-items:center;gap:10px;background:none;color:#112c21;font-weight:750}
+.brandIcon{background:var(--gold);border-radius:11px;width:35px;height:35px;padding:7px;color:#005539;box-shadow:inset 0 1px 2px #fff9,0 2px 5px #62490012}
+button{border-radius:11px;transition:background .16s,box-shadow .16s,transform .16s}
+button:enabled:active{transform:scale(.97)}
+#openRecords,#exportBtn{display:flex;gap:6px;align-items:center;border:none;border-radius:50px;background:var(--green);color:white;padding:10px 16px;box-shadow:0 2px 4px #00482514}
+#openRecords:hover,#exportBtn:hover,#btnGenerate:hover{background:#005739}
+#exportList{border-radius:17px;border-color:#fff9;box-shadow:0 10px 35px #1b312526}
+#exportList button{border-radius:12px}
+#workspace{grid-template-columns:clamp(314px,25vw,390px) minmax(0,1fr)}
+main,.tools{background:transparent;border:0}
+aside{background:#f1f2f7;border-color:#15251c13}
+.bar,.actions{background:transparent;border:0}
+.bar h2{font-size:20px;letter-spacing:-.04em}
+#reset,#close{color:var(--green);font-size:14px}
+.scroll{padding-inline:calc(var(--pad) - 8px);scrollbar-width:thin;scrollbar-color:#c9d1ce transparent}
+.scroll section{border:0;background:white;border-radius:20px;padding:17px;gap:13px;margin-bottom:14px;box-shadow:0 1px 3px #1b362509}
+.scroll h3{display:flex;align-items:center;letter-spacing:-.03em}
+#controlPanel h3 em{display:inline-grid;place-items:center;width:26px;height:26px;background:#e4f4eb;border-radius:8px;font-size:12px;font-weight:750;margin-right:8px}
+.scroll section:nth-child(2) em{background:#fff1bf;color:#835500}
+.scroll input:not([type=checkbox]),.scroll textarea,.scroll select,#records input{border:1px solid transparent;border-radius:10px;background-color:#f2f4f6;padding:9px 11px;font-variant-numeric:tabular-nums}
+.scroll textarea{line-height:1.55}
+.scroll :is(input,textarea,select):focus-visible{outline:2px solid var(--green);background-color:white}
+.toggle{align-items:center}
+.toggle input{width:44px;height:26px;background:#d9dde0;transition:background .2s}
+.toggle input:before{width:20px;height:20px;box-shadow:0 1px 4px #0003;transition:transform .2s}
+.toggle input:checked:before{transform:translateX(18px)}
+.actions{padding-block:13px 19px;border-top:1px solid var(--rule)}
+#btnGenerate{border-radius:16px;display:flex;justify-content:center;gap:9px;align-items:center;box-shadow:0 4px 12px #006b4620}
+#btnGenerate svg{color:#ffdc67}
+.modes{background:#182f2410;border:none;border-radius:13px;padding:3px}
+.modes button{color:#42534c;font-weight:550;border:0;border-radius:10px}
+.modes [aria-pressed=true],.modes [aria-pressed=true]:enabled:hover{background:#fff;color:#005b3d;box-shadow:0 1px 4px #1a312423,0 0 0 1px #20372b08;font-weight:700}
+.drawing{padding-top:2px}
+.sheet{border-radius:26px;border:1px solid #ffffffb3;background:white;box-shadow:0 6px 28px #1436220a,0 1px 4px #19362409}
+.front>*,.rear{border-radius:13px;letter-spacing:-.02em}
+.front span{background:#e6f4ee;color:#006743}
+.front strong{background:#006b46;color:white}
+.rear{border:0;background:#fff1bd;color:#654b00}
+.seat{border-radius:clamp(7px,1vw,15px);border-color:#d3ded9;box-shadow:0 2px 4px #1936280c;background:#fbfcfc}
+.seat.confirmed:not([data-team]){border-color:#bedfce;background:#ecf8f2;color:#143929}
+.seat .number{color:#006340}
+.seat .name{font-weight:700}
+.seat[data-team] .number{color:inherit}
+.seat.disabled{box-shadow:none}
+.seat.selected,.seat.confirmed:not([data-team]).selected{background:#fff3c8;outline:3px solid #efb700}
+.legend span:before{border-radius:3px}
+#count{background:#eaf6ef;border-radius:22px;padding:6px 12px}
+dialog{border-radius:25px;border:1px solid #fffd;box-shadow:0 26px 90px #0c2a2030;background:#fffffff0}
+dialog::backdrop,#shade{background:#0b201d4d;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+dialog .dialogClose{border-radius:50%;background:#12291c0b;width:34px;height:34px;top:17px;color:#54635b}
+dialog h3{font-size:19px}
+#resetDialog label{border-radius:14px}
+#toast{background:#f5fff6ee;border-radius:21px;z-index:8}
+@media(max-width:950px){
+aside{z-index:7}#shade{z-index:6}
+#settings{background:#e1f1ea;border-radius:24px;margin-left:5px}
+nav{gap:4px}
+}
+@media(max-width:670px){
+:root{--pad:10px}
+.scroll{padding-inline:10px}
+.brandIcon{width:26px;height:26px;padding:5px;border-radius:8px}
+header .logo{gap:5px;font-size:clamp(14px,3.7vw,19px)}
+#openRecords,#exportBtn{padding:8px 9px;font-size:11px;margin:0}
+nav svg{display:none}
+.sheet{border-radius:17px}
+.front>*,.rear{border-radius:8px}
+#count{padding:2px 5px}
+.seat{border-radius:5px}
+}
+@media(max-width:460px){
+header{flex-wrap:wrap;height:84px;padding-inline:var(--pad)}
+header .logo{width:100%;padding:0;line-height:36px;font-size:17px}
+nav{width:100%;margin:0;gap:6px}
+#settings{margin-left:auto}
+#workspace{height:calc(100dvh - 84px)}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+}
+@media print{.brandIcon{display:none}}
+@media screen {
+:root {
+ --glass-edge:inset 0 1px 1px #fff, inset 1px 0 1px #ffffffbc, inset 0 -1px 1px #ffffff85, inset -1px 0 1px #ffffff50;
+ --glass-depth:0 12px 36px #17403112,0 2px 5px #14402a0a;
+ --rule:#24544020; --sub:#445e57; --green:#005f40; --accent:var(--green);
+}
+body {
+ background:
+ radial-gradient(ellipse 60% 82% at 101% -9%,#ffe28e 3%,#ffedabee 28%,transparent 72%),
+ radial-gradient(ellipse 42% 74% at 3% 0%,#a6e7cb,transparent 78%),
+ radial-gradient(ellipse 50% 68% at 80% 110%,#7cdac0,transparent 75%),
+ radial-gradient(ellipse 42% 52% at 15% 107%,#ffe9a6,transparent 78%),
+ linear-gradient(135deg,#dbf4ed,#e9f3fa 65%,#b6e2d9);
+ background-attachment:fixed;
+}
+header,aside,.sheet,.scroll section,.modes,dialog,#toast,#exportList {
+ background:rgba(255,255,255,.43);
+ -webkit-backdrop-filter:blur(22px) saturate(145%);
+ backdrop-filter:blur(22px) saturate(145%);
+ box-shadow:var(--glass-edge),var(--glass-depth);
+ border:0;
+}
+header{background:#ffffff47;box-shadow:inset 0 -1px #ffffffbf,0 2px 15px #284a3510}
+header .logo{color:#003f30;letter-spacing:-.045em}
+#openRecords,#exportBtn,#btnGenerate{
+ border-radius:999px;
+ background:linear-gradient(165deg,#14865c,#006647 65%,#007653);
+ box-shadow:inset 0 1px 2px #ffffffb8,inset 0 -2px 3px #00332242,0 4px 11px #00463223;
+}
+#openRecords:hover,#exportBtn:hover,#btnGenerate:hover{background:linear-gradient(145deg,#08764c,#004b36)}
+aside{background:#ffffff30;box-shadow:inset -1px 0 #ffffffa8}
+.scroll section{background:linear-gradient(135deg,#ffffffbd,#ffffff75);border-radius:23px;box-shadow:var(--glass-edge),0 5px 12px #183d3109}
+.scroll input:not([type=checkbox]),.scroll textarea,.scroll select,#records input{
+ background-color:#f9fffd99;border-color:#ffffffa1;border-radius:13px;
+ box-shadow:inset 0 1px 3px #13392712,0 1px 1px #ffffffac
+}
+.toggle input{box-shadow:inset 0 1px 4px #13463425,0 1px 2px #fff9}
+.toggle input:before{background:linear-gradient(145deg,white,#f6fffb);box-shadow:0 2px 5px #072d2352,inset 0 0 2px white}
+.actions{border:0;box-shadow:inset 0 1px #ffffff9c;background:#ffffff38}
+.modes{border-radius:999px;padding:4px;background:#ffffff42;box-shadow:var(--glass-edge),0 3px 9px #2148370e}
+.modes button,.history button{border-radius:999px}
+.modes [aria-pressed=true],.modes [aria-pressed=true]:enabled:hover{
+ background:linear-gradient(155deg,#fff,#ffffff9c);
+ box-shadow:var(--glass-edge),0 2px 7px #183e3023;color:#004d36
+}
+.sheet{border-radius:30px;background:linear-gradient(120deg,#ffffffbd,#ffffff85 48%,#ffffff60);box-shadow:var(--glass-edge),var(--glass-depth)}
+.front>*,.rear,#count{border-radius:999px;box-shadow:var(--glass-edge),0 3px 9px #173d300d}
+.front span,#count{background:#ffffff8f;color:#005738}
+.front strong{background:linear-gradient(150deg,#178460,#00593f)}
+.rear{background:linear-gradient(150deg,#fff5c8e8,#ffde81c9);color:#604507}
+.seat:not(.disabled){box-shadow:var(--glass-edge),0 3px 7px #0d433014;border-color:#ffffffcc;background-color:#ffffffdc}
+.seat.confirmed:not([data-team]){background:#f8fffc;color:#113329;border-color:#bbdfd2}
+.seat[data-team]{background:var(--tint)}
+.seat.disabled:not(.pillar):not(.vacant){background:#365e5010;border-color:#829d93}
+.seat:enabled:hover,.seat.confirmed:not([data-team]):hover,.seat.selected,.seat.confirmed:not([data-team]).selected{background:#fff1bc;outline:2px solid #edb222}
+.legend span:before{border-color:#738d84}
+#exportList,dialog,#toast{background:#fafffbe6;box-shadow:var(--glass-edge),0 18px 52px #0b372e29}
+#exportList{min-width:164px}
+dialog::backdrop,#shade{background:#102f2938;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+@media(max-width:950px){aside{background:#eef9f6eb}}
+@media(max-width:670px){.sheet{border-radius:19px}.modes{padding:3px}.front>*,.rear{border-radius:10px}}
+@media(prefers-reduced-transparency:reduce){
+ header,aside,.sheet,.scroll section,.modes,dialog,#toast,#exportList{background:#f8fcfa;backdrop-filter:none;-webkit-backdrop-filter:none}
+}
+}
+@media screen {
+  :root {
+    --text-secondary:#565e65;
+    --support-font:"Pretendard",sans-serif;
+    --subheadline:400 .9375rem/1.4 var(--support-font);
+    --footnote:400 .8125rem/1.385 var(--support-font);
+    --caption:400 .75rem/1.334 var(--support-font);
+  }
+  dialog :is(#issueText,#shuffleDesc,#confirmText), #recordNote, #saveWarning {
+    font:var(--subheadline);
+    letter-spacing:-.012em;
+    word-break:keep-all;
+    overflow-wrap:anywhere;
+  }
+  #controlPanel :is(small,#teamStatus), #resetDialog small, #resetDialog > p,
+  #records > small, #swapNotice small, #resetDialog #resetError {
+    font:var(--footnote);
+    letter-spacing:-.006em;
+    word-break:keep-all;
+    overflow-wrap:anywhere;
+    text-wrap:pretty;
+  }
+  #controlPanel small, #resetDialog small, #resetDialog > p:not(#resetError),
+  #records > small, #swapNotice small, #teamStatus {
+    color:var(--text-secondary);
+  }
+  
+  #resetDialog small, #swapNotice small {margin-top:4px}
+  
+  #recordList small, #controlPanel #rosterSize, .sheetFoot .cycle {
+    font:var(--caption);
+    letter-spacing:0;
+    font-variant-numeric:tabular-nums;
+    color:var(--text-secondary);
+  }
+  #controlPanel #rosterSize {font-weight:500}
+  #count, #controlPanel #capacity {
+    font:var(--footnote);
+    font-weight:600;
+    letter-spacing:-.006em;
+    font-variant-numeric:tabular-nums;
+  }
+  @media(max-width:620px) {
+    .sheetFoot .cycle, #count {font-size:.6875rem;line-height:1.18}
+  }
+  @media(max-width:365px) {
+    .sheetFoot .cycle {font-size:.625rem}
+  }
+}
+/* Match the preview's proportions on desktop screens. */
+@media screen and (min-width: 1200px) and (min-height: 600px) {
+  html:root body {
+    position:fixed;
+    inset:0;
+    display:flex;
+    flex-direction:column;
+    zoom:0.82;
+    --pad:32px;
+  }
+  html:root header {flex:none}
+  html:root #workspace {
+    flex:1 1 0;
+    min-height:0;
+    height:auto;
+    grid-template-columns:clamp(314px,21.2%,390px) minmax(0,1fr);
+  }
+  html:root #plan {gap:clamp(12px,3.66vh,32px)}
+  html:root .front > *, html:root .rear {padding-block:clamp(6px,1.58vh,14px);font-size:16px}
+}
+#controlPanel #rosterSize, #controlPanel #teamStatus {
+  margin:0; font:var(--footnote); font-weight:600; color:var(--green);
+  letter-spacing:-.006em; font-variant-numeric:tabular-nums;
+}
+
+
+
+
+#rosterSize[hidden] + small {display:none}
+@media screen {
+  :root {
+    --title2:700 1.375rem/1.273 var(--support-font);
+    --title3:600 1.25rem/1.25 var(--support-font);
+    --headline:600 1.0625rem/1.295 var(--support-font);
+    --body-type:400 1.0625rem/1.295 var(--support-font);
+    --subheadline:400 .9375rem/1.334 var(--support-font);
+    --footnote:400 .8125rem/1.385 var(--support-font);
+    --caption:400 .75rem/1.334 var(--support-font);
+    --section-gap:20px;
+    --note-gap:10px;
+  }
+  body, button, input, select, textarea {font-family:var(--support-font)}
+  @media(min-width:671px) {
+    header .logo {font:var(--title2);letter-spacing:-.025em}
+    #openRecords,#exportBtn,#exportList button {font:var(--subheadline);font-weight:600}
+    .modes button {font:var(--footnote);font-weight:500}
+    .modes button[aria-pressed=true] {font-weight:600}
+  }
+  dialog h3 {font:var(--title3);letter-spacing:-.02em}
+  .bar h2,#controlPanel h3,#btnGenerate,dialog h4 {font:var(--headline);letter-spacing:-.015em}
+  #controlPanel h3 em {font:var(--caption);font-weight:800}
+  #controlPanel label,#resetDialog label,#records > p,#toast {font:var(--subheadline);font-weight:600;letter-spacing:-.012em}
+  #controlPanel :is(input:not([type=checkbox]),textarea,select), #recordTitle {
+    font:var(--body-type); letter-spacing:-.012em; margin-top:8px;
+    font-variant-numeric:tabular-nums;
+  }
+  #controlPanel textarea {line-height:1.42}
+  #reset,#close,dialog button:not(.dialogClose) {font:var(--subheadline);font-weight:500}
+  dialog button:is(.accent,.btn-primary){font-weight:600}
+  #controlPanel .scroll section {row-gap:0; padding-block:20px; margin-bottom:var(--section-gap)}
+  #controlPanel .scroll section > * + *, #teamFields > * + * {margin-top:var(--section-gap)}
+  #controlPanel #teamFields {row-gap:0}
+  #controlPanel .scroll #names {margin-top:10px}
+  #controlPanel .scroll :is(#rosterSize,#teamStatus) {margin:8px 0 0; font:var(--footnote);font-weight:600}
+  #controlPanel .scroll section small, #controlPanel #teamFields small {
+    margin:var(--note-gap) 0 0;
+    font:var(--footnote);letter-spacing:0;
+  }
+  #controlPanel .scroll :is(#rosterSize,#teamStatus) + small {margin-top:6px}
+  #resetDialog label small,#swapNotice small {margin-top:8px}
+  #records > small {margin-block:16px}
+  #recordList small {margin-top:8px}
+  #capacity {margin-bottom:12px}
+  .seat .number {font-family:var(--support-font)}
+  .seat .name {font-weight:600}
+  @media(max-width:390px){
+    #controlPanel select {font-size:1rem}
+    dialog .recActions button {font-size:.8125rem}
+  }
+}
+#orderModes button {flex:1; font-size:14px; padding:8px}
+#controlPanel #orderHelp {margin-top:10px}
+#orderModes button {min-width:0;white-space:nowrap;padding-inline:3px}
+#controlPanel #teamFields {border-left:2px solid #006b461f;padding-left:12px}
+#controlPanel #teamFields select {padding-right:28px}
+.phoneOnly{display:none}
+#mapViewport{display:contents}
+@media screen and (max-width:950px){
+  :root{--pad:14px;--bottom:env(safe-area-inset-bottom,0px);--top:env(safe-area-inset-top,0px);--padL:max(12px,env(safe-area-inset-left));--padR:max(12px,env(safe-area-inset-right))}
+  body{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%}
+  button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  header{padding:var(--top) var(--padR) 0 var(--padL);height:calc(58px + var(--top));flex:none;flex-wrap:nowrap;justify-content:space-between}
+  header .logo{padding:0;width:auto;line-height:1.2;font-size:clamp(16px,4.7vw,21px);letter-spacing:-.04em}
+  nav{width:auto;margin:0;gap:6px}
+  #settings{display:none}
+  #openRecords,#exportBtn{width:40px;height:40px;padding:0;justify-content:center;gap:0;margin:0;font-size:0;box-shadow:var(--glass-edge),0 2px 6px #1b573618;color:var(--green);background:#ffffffa6}
+  #openRecords:hover,#exportBtn:hover{background:#fff}
+  nav button svg{display:block;width:20px;height:20px}
+  #exportList{left:auto;right:-44px;top:calc(100% + 8px)}
+  #exportList button{min-height:46px;font-size:15px}
+  #workspace{min-height:0;flex:1;height:auto}
+  .phoneOnly{display:flex;align-items:center}
+  .tools{height:58px;gap:6px;padding:0 var(--padR) 0 var(--padL);justify-content:space-between}
+  .tools .modes{flex:1;max-width:220px;margin:0;min-width:0}
+  .tools .modes button{flex:1;padding:0 2px;font-size:clamp(11px,3.2vw,14px);white-space:nowrap;height:34px}
+  .history .step{width:30px;height:38px}
+  .drawing{padding:2px var(--padR) 0 var(--padL)}
+  .sheet{min-width:0;min-height:0;padding:0;overflow:hidden;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;border-radius:23px}
+  #mapBar{padding:9px 10px 8px 14px;gap:4px;justify-content:space-between;border-bottom:1px solid var(--rule)}
+  #mapBar strong{font-size:13px;color:var(--green);font-variant-numeric:tabular-nums}
+  #mapBar div{display:flex;align-items:center;gap:2px}
+  #mapBar button{background:#ffffffb0;min-width:36px;height:36px;border-radius:18px;padding:0 8px;color:var(--green);font-size:21px}
+  #mapBar #fitMap{font-size:12px;min-width:62px}
+  #mapViewport{display:block;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;min-height:0;min-width:0;touch-action:pan-x pan-y pinch-zoom}
+  #plan{width:var(--plan-width,100%);min-height:100%;height:var(--plan-height,100%);padding:10px 11px 10px 25px;gap:clamp(9px,2vh,18px)}
+  .gridarea{margin-top:17px;flex:1 1 0;max-height:var(--map-max,350px)}
+  #rowLabels{left:-22px;grid-template-columns:19px}
+  #rowLabels,#colLabels{font-size:10px}
+  .front>*,.rear{padding:8px 0;font-size:clamp(10px,2.7vw,14px);border-radius:12px}
+  .seat{border-radius:9px;gap:3px}
+  .seat .number,.seat[data-team] .number{font-size:min(14px,34cqw,25cqh)}
+  .seat .name,.seat[data-team] .name{font-size:min(17px,30cqw,29cqh)}
+  .seat[data-team] .team{font-size:min(12px,28cqw,21cqh)}
+  .seat.selected,.seat.confirmed:not([data-team]).selected{outline-width:2px}
+  .sheetFoot{display:flex;justify-content:center;align-items:center;gap:6px;padding:12px 3px;flex-direction:column}
+  .sheetFoot #count{display:none}
+  .sheetFoot .cycle{font-size:clamp(10px,2.9vw,13px);gap:3px}
+  .cycle b{margin:0}
+  .legend,.legend span{gap:3px}
+  #mapHint{font-size:12px;color:var(--sub);text-align:center}
+  #phoneDock{gap:10px;padding:12px var(--padR) calc(12px + var(--bottom)) var(--padL)}
+  #phoneDock button{height:49px;border-radius:25px;display:flex;justify-content:center;align-items:center;gap:7px;font-size:16px;font-weight:600;padding:0 15px}
+  #phoneSettings{color:var(--green);background:#fffc;box-shadow:var(--glass-edge)}
+  #quickGenerate{flex:1;background:linear-gradient(150deg,#14865c,#005e42);color:white;box-shadow:inset 0 1px 2px #fff8,0 4px 10px #003b2721}
+  #controlPanel{position:fixed;inset:auto 0 0;margin:auto;width:min(100%,620px);height:min(92dvh,920px);max-height:calc(100dvh - var(--top));border-radius:27px 27px 0 0;background:#f0f6f4f7;box-shadow:0 -12px 40px #0b483622}
+  #controlPanel .bar{height:62px;min-height:54px;padding:0 18px}
+  #controlPanel .bar button{height:42px;padding:0 9px}
+  #controlPanel .bar #close{font-weight:700}
+  #controlPanel .scroll{overscroll-behavior:contain;padding-inline:12px}
+  #controlPanel .actions{padding:10px 18px calc(10px + var(--bottom))}
+  #controlPanel #capacity{margin-bottom:7px}
+  #controlPanel #btnGenerate{min-height:46px;padding-block:9px}
+  #controlPanel .toggle{min-height:40px}
+  #toast{top:calc(var(--top) + 5px);max-width:94vw}
+  dialog{max-height:88dvh;padding:21px 17px}
+  #records .recActions{flex-wrap:wrap}
+  #records .recActions button{flex:1 0 86px;min-height:44px}
+  #records #recordTitle{font-size:16px}
+}
+@media screen and (max-width:950px) and (max-height:550px){
+  header{height:calc(46px + var(--top))}
+  header .logo{font-size:17px}
+  #openRecords,#exportBtn{height:35px;width:35px}
+  .tools{height:42px}
+  .tools .modes button{height:30px}
+  .sheet{position:relative;grid-template-rows:minmax(0,1fr);border-radius:16px}
+  #mapBar{position:absolute;right:4px;top:0;bottom:0;flex-direction:column;justify-content:center;z-index:1;padding:0;border:0}
+  #mapBar strong,.sheetFoot{display:none}
+  #mapBar div{flex-direction:column;gap:4px}
+  #mapBar #fitMap{font-size:10px;min-width:46px;padding:0 4px}
+  #mapViewport{margin-right:54px}
+  #plan{padding-block:4px;gap:5px}
+  .front>*,.rear{padding:3px;font-size:11px}
+  .gridarea{margin-top:14px}
+  .seat{gap:0}
+  #phoneDock{padding-block:5px calc(4px + var(--bottom))}
+  #phoneDock button{height:38px;font-size:14px}
+  #controlPanel{height:100dvh}
+  #controlPanel .bar{height:42px;min-height:42px}
+  #controlPanel .actions{display:flex;align-items:center;gap:8px;padding-block:4px calc(4px + var(--bottom))}
+  #controlPanel #capacity{flex:1;margin:0}
+  #controlPanel #btnGenerate{width:48%;min-height:40px}
+}
+@media screen and (max-width:950px) {
+  @supports (width:1cqw) { .seat.pillar::after { --pillar-size:min(50cqw,50cqh,22px); } }
+  .seat.pillar::after {
+    position:absolute;
+    inset:0;
+    margin:auto;
+    box-sizing:border-box;
+    width:var(--pillar-size,16px);
+    height:var(--pillar-size,16px);
+    border-width:2px;
+    pointer-events:none;
+  }
+}
+#controlPanel #sortBar {display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-top:14px}
+#sortBar>span {font-size:14px;font-weight:600}
+#sortBar .modes {flex:1;max-width:205px}
+#sortBar button {flex:1;padding:9px 5px;white-space:nowrap;font-size:13px}
+</style>
+  <meta name="theme-color" content="#d7f5e8">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="자리 배치도">
+  
+
+
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<link rel="icon" href="./icon-192.png">
+<style>
+@media screen and (width > 950px) {
+ #controlPanel .bar {padding-right:calc(var(--pad) - 8px + var(--scroll-width,0px))}
+ #controlPanel #btnGenerate {display:block;margin-bottom:0}
+ #controlPanel .actions,.drawing {padding-bottom:var(--pad)}
+}
+</style>
+<style>
+@media screen {
+ .sheetCredit{position:absolute;inset-inline:0;bottom:0;display:grid;place-items:center;font:400 12px/1.3 var(--support-font);color:#82958e;white-space:nowrap;pointer-events:none}
+ #controlPanel .actions,#phoneDock{position:relative}
+}
+@media screen and (width > 950px){
+ #controlPanel .actions,.drawing{padding-bottom:clamp(46px,5vh,56px)}
+ .actions .sheetCredit{height:clamp(46px,5vh,56px)}
+}
+@media screen and (max-width:950px){
+ .actions .sheetCredit{display:none}
+ #phoneDock{--credit-gap:30px;padding-bottom:calc(var(--credit-gap) + var(--bottom))}
+ #phoneDock .sheetCredit{bottom:var(--bottom);height:var(--credit-gap);font-size:11px}
+}
+@media screen and (max-width:950px) and (max-height:550px){#phoneDock{--credit-gap:21px}}
+@media print{.sheetCredit{display:none}}
+</style>
+</head>
+  <body>
+    <div id="toast" hidden>
+      <svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M6 10l3 3 5-6"/></svg>
+      <div id="swapNotice" role="status" aria-atomic="true"></div>
+      <button type="button" id="dismissToast" aria-label="알림 닫기"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+    </div>
+    <header>
+      <h1 class="logo">자리 배치도</h1>
+      <nav>
+        <div class="exportWrap">
+        <button id="exportBtn" aria-label="내보내기" aria-expanded="false" aria-controls="exportList"><svg class="" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M12 15V2m-4 4 4-4 4 4M8 10H4v11h16V10h-4"/></svg>내보내기</button>
+        <div id="exportList" hidden>
+          <button id="pdf">PDF 다운로드</button>
+          <button id="excel">엑셀 다운로드</button>
+        </div>
+        </div>
+        <button id="openRecords" aria-label="저장 · 불러오기"><svg class="" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M3 6q0-2 2-2h5l3 3h6q2 0 2 2v9q0 2-2 2H5q-2 0-2-2ZM3 10h18"/></svg>저장 · 불러오기</button>
+        <button class="mobile" id="settings">설정</button>
+      </nav>
+    </header>
+    <div id="workspace">
+      <div id="shade" hidden></div>
+      <aside id="controlPanel" aria-label="배치 설정">
+        <div class="bar">
+          <h2>배치 설정</h2>
+          <button title="데이터 초기화" id="reset">초기화</button>
+          <button id="close" class="mobile">닫기</button>
+        </div>
+        <div class="scroll">
+          <section>
+            <h3>
+              <em>01</em>
+              교실 구성
+            </h3>
+            <div class="trio">
+              <label>
+                행 수
+                <input type="number" min="1" id="rowCount" value="4" />
+              </label>
+              <label>
+                열 수
+                <input type="number" min="1" id="colCount" value="10" />
+              </label>
+            </div>
+            <label>
+              통로 위치
+              <input id="aisle" value="4, 8" placeholder="예) 4, 8" />
+            </label>
+            <small>학생 시점에서 통로를 둘 열 번호를 입력하세요. 해당 열 뒤에 통로가 생깁니다.</small>
+          </section>
+          <section>
+            <h3>
+              <em>02</em>
+              참여 명단
+            </h3>
+              <label>
+                학생 수
+                <input type="number" min="1" id="studentCount" value="33" />
+              </label>
+            <label class="toggle" for="showNames">
+              <span>이름 명단</span>
+              <input type="checkbox" id="showNames" aria-controls="names" />
+            </label>
+              <textarea aria-label="이름 명단" id="names" rows="6" placeholder="1 이름&#10;2 이름"></textarea>
+              <div id="rosterSize" role="status"></div>
+              <small>한 줄에 한 명씩 입력하세요. 명단이 비어 있으면 학생 번호만 표시됩니다.</small>
+            <label>
+              배정 제외 번호
+              <input id="excludeStudents" placeholder="예) 3, 14" />
+            </label>
+          </section>
+          <section>
+            <h3>
+              <em>03</em>
+              배치 방식
+            </h3>
+            <div class="modes" id="orderModes" role="group" aria-label="자리 배치 방식">
+              <button id="randomOrder" aria-pressed="true">랜덤</button>
+              <button id="numberOrder" aria-pressed="false">번호순</button>
+              <button id="nameOrder" aria-pressed="false">이름순</button>
+            </div>
+            <div id="sortBar" hidden>
+              <span id="directionTitle">정렬 방향</span>
+              <div class="modes" role="group" aria-labelledby="directionTitle">
+                <button id="asc" aria-pressed="true">오름차순</button>
+                <button id="desc" aria-pressed="false">내림차순</button>
+              </div>
+            </div>
+            <small id="orderHelp" role="status" hidden></small>
+            <label id="pairOption" class="toggle" for="pairing">
+              팀별 배치
+              <input type="checkbox" id="pairing" />
+            </label>
+            <div id="teamFields" hidden>
+              <label>
+                팀 구성
+                <textarea
+                  id="teams"
+                  rows="4"
+                  placeholder="A팀: 1, 5&#10;B팀: 2, 8, 12, 23, 30"
+                ></textarea>
+              </label>
+              <div id="teamStatus" role="status"></div>
+              <small>
+                팀별로 한 줄씩 입력하세요. 팀에 포함되지 않은 학생은 개별 배정됩니다.
+              </small>
+              <label>
+                팀 좌석 형태
+                <select id="shape" aria-describedby="shapeHelp">
+                  <option value="auto">자동</option>
+                  <option value="line">일렬 (가로·세로)</option>
+                  <option value="square">2×2 (최대 4명)</option>
+                </select>
+              </label>
+              <small id="shapeHelp">같은 팀은 통로를 사이에 두지 않고 서로 붙어 앉도록 배치됩니다.</small>
+            </div>
+            <label id="ruleOption">
+              연속 번호 분리
+              <select id="rule" aria-describedby="ruleHelp">
+                <option value="off">사용 안 함</option>
+                <option value="side">좌우</option>
+                <option value="cross">상하좌우</option>
+                <option value="all">상하좌우 및 대각선</option>
+              </select>
+            </label>
+            <small id="ruleHelp">연속된 번호의 학생들이 선택한 방향으로 이웃하지 않도록 배치합니다.</small>
+          </section>
+        </div>
+        <div class="actions">
+          <p id="capacity" role="status"></p>
+          <button id="btnGenerate">랜덤 자리 배치</button>
+          <span class="sheetCredit">© 2026 Heeseon Jeong</span>
+
+        </div>
+      </aside>
+      <main>
+        <div class="tools">
+          <div class="modes viewpoint" role="group" aria-label="배치도 시점">
+            <button id="studentView" aria-pressed="true">학생 시점</button>
+            <button id="teacherView" aria-pressed="false">강사 시점</button>
+          </div>
+          <div class="history" id="editHistory" hidden>
+            <button class="step" id="undoSwap" aria-label="되돌리기" title="되돌리기" disabled>
+              <svg
+                width="19"
+                height="19"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.9"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M9 4 3 10l6 6M3 10h11a7 7 0 0 1 7 7v2" />
+              </svg>
+            </button>
+            <button class="step" id="redoSwap" aria-label="다시 실행" title="다시 실행" disabled>
+              <svg
+                width="19"
+                height="19"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.9"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M9 4 3 10l6 6M3 10h11a7 7 0 0 1 7 7v2" />
+              </svg>
+            </button>
+          </div>
+          <div class="modes" role="group" aria-label="작업 모드">
+            <button id="swap" aria-pressed="false">교환 모드</button>
+            <button id="editSeats" aria-pressed="true">기본 모드</button>
+          </div>
+        </div>
+        <div class="drawing">
+          <section class="sheet">
+            <div class="phoneOnly" id="mapBar">
+              <strong id="mobileCount"></strong>
+              <div role="group" aria-label="배치도 크기">
+                <button id="zoomOut" aria-label="축소">−</button>
+                <button id="fitMap">화면 맞춤</button>
+                <button id="zoomIn" aria-label="확대">+</button>
+              </div>
+            </div>
+            <div id="mapViewport" role="region" aria-label="교실 배치도">
+            <div id="plan">
+              <div class="front">
+                <strong>선생님</strong>
+              </div>
+              <div class="gridarea">
+                <div id="colLabels" aria-hidden="true"></div>
+                <div id="rowLabels" aria-hidden="true"></div>
+                <div id="seatContainer"></div>
+              </div>
+            </div>
+            </div>
+            <div class="sheetFoot">
+              <span id="mapHint" class="phoneOnly">＋로 확대하고 손가락으로 밀어 이동하세요.</span>
+              <div class="cycle">
+                <b>클릭 순서</b>
+                <div class="legend">
+                <span>좌석</span>
+                <span>제외</span>
+                <span>기둥</span>
+                <span>빈 공간</span>
+                </div>
+                <span class="returnSeat">→ 좌석</span>
+              </div>
+              <strong id="count"></strong>
+            </div>
+          </section>
+        </div>
+        <div id="phoneDock" class="phoneOnly">
+          <button id="phoneSettings" aria-controls="controlPanel" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M2 6h4m5 0h11M2 18h11m5 0h4"/><circle cx="8.5" cy="6" r="2.5"/><circle cx="15.5" cy="18" r="2.5"/></svg>배치 설정</button>
+          <button id="quickGenerate">랜덤 자리 배치</button>
+          <span class="sheetCredit">© 2026 Heeseon Jeong</span>
+        </div>
+        <div id="saveWarning" role="alert"></div>
+      </main>
+    </div>
+    <dialog class="rec" id="records" aria-labelledby="recTitle">
+      <button class="dialogClose" aria-label="닫기" onclick="this.closest('dialog').close()"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 4L16 16M16 4L4 16"/></svg></button>
+      <div class="recActions">
+        <h3 id="recTitle">배치 기록</h3>
+      </div>
+      <p>현재 배치 저장</p>
+      <input type="text" maxlength="80" id="recordTitle" aria-label="기록 이름" />
+      <div class="recActions">
+        <button class="accent" id="saveRecord">기록 저장</button>
+        <button onclick="exportRecord(snapshot())">파일로 저장</button>
+        <button onclick="by('importRecord').click()">파일 불러오기</button>
+      </div>
+      <input type="file" accept=".json,application/json" hidden id="importRecord" />
+      <small>
+        기록은 이 브라우저에 저장됩니다. 다른 기기에서 열거나 백업하려면 파일로 저장하세요. JSON
+        파일에 이름과 팀 구성이 포함됩니다.
+      </small>
+      <div role="status" id="recordNote"></div>
+      <h4>저장한 배치</h4>
+      <div id="recordList"></div>
+    </dialog>
+    <dialog class="rec" id="recordConfirm" aria-labelledby="confirmText">
+      <button class="dialogClose" aria-label="닫기" onclick="this.closest('dialog').close()"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 4L16 16M16 4L4 16"/></svg></button>
+      <p id="confirmText"></p>
+      <div class="recActions">
+        <button autofocus onclick="this.closest('dialog').close()">취소</button>
+        <button class="accent" id="acceptRecord">확인</button>
+      </div>
+    </dialog>
+    <dialog id="issueDialog" aria-labelledby="issueTitle" aria-describedby="issueText">
+      <button class="dialogClose" aria-label="닫기" onclick="this.closest('dialog').close()"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 4L16 16M16 4L4 16"/></svg></button>
+      <h3 id="issueTitle"></h3>
+      <p id="issueText" style="white-space: pre-line; overflow-wrap: anywhere"></p>
+      <div>
+        <button class="btn btn-primary" autofocus onclick="this.closest('dialog').close()">
+          확인
+        </button>
+      </div>
+    </dialog>
+    <dialog id="shuffleDialog" aria-labelledby="shuffleTitle" aria-describedby="shuffleDesc">
+      <button class="dialogClose" aria-label="닫기" onclick="this.closest('dialog').close()"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 4L16 16M16 4L4 16"/></svg></button>
+      <h3 id="shuffleTitle">자리를 다시 배치할까요?</h3>
+      <p id="shuffleDesc">
+        이미 배정된 자리가 있어요. 다시 배치하면 기존 배정 결과를 되돌릴 수 없습니다.
+      </p>
+      <div>
+        <button autofocus class="btn btn-outline" onclick="this.closest('dialog').close()">
+          취소
+        </button>
+        <button
+          class="btn btn-primary"
+          onclick="
+            this.closest('dialog').close();
+            generateSeats(true);
+          "
+        >
+          다시 배치
+        </button>
+      </div>
+    </dialog>
+    <dialog id="resetDialog" aria-labelledby="resetTitle">
+      <button class="dialogClose" aria-label="닫기" onclick="this.closest('dialog').close()"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 4L16 16M16 4L4 16"/></svg></button>
+      <h3 id="resetTitle">초기화할 항목을 선택하세요</h3>
+      <label><input type="radio" name="scope" value="results" checked><span>배정 결과<small>현재 좌석의 배정만 지워요. 교실 구성과 명단, 조건은 유지해요.</small></span></label>
+      <label><input type="radio" name="scope" value="room"><span>교실 구성<small>가로 10칸 × 세로 4칸을 모두 좌석으로 설정하고 통로를 복원해요. 사라지는 좌석의 인원은 빈자리로 옮겨요. 팀이 떨어질 수 있어요.</small></span></label>
+      <label><input type="radio" name="scope" value="all"><span>전체 초기화<small>배정 결과와 변경한 설정을 지우고 빈 명단과 기본 교실로 돌아가요.</small></span></label>
+      <p>저장한 배치 기록은 유지돼요.</p>
+      <p id="resetError" role="alert"></p>
+      <div>
+        <button autofocus onclick="this.closest('dialog').close()">취소</button>
+        <button class="btn-primary" id="applyReset">초기화</button>
+      </div>
+    </dialog>
+
+    <!--The MIT License (MIT)
+
+Copyright (c) 2026 YeongGyu1110
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+The MIT License (MIT)
+
+Copyright (c) 2014-2019 Guyon Roche
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-->
+
+    <script>// 교실 설정과 좌석 데이터
+const by = (id) => document.getElementById(id);
+const box = by('seatContainer'),
+  roster = by('names'),
+  walk = by('aisle');
+const recordKey = 'seatmap.general.records.v1',
+  draftKey = 'seatmap.general.studio.draft';
+const fields = [
+  'studentCount',
+  'colCount',
+  'rowCount',
+  'names',
+  'teams',
+  'aisle',
+  'excludeStudents',
+  'shape',
+  'rule',
+];
+const defaults = Object.fromEntries(fields.map((k) => [k, by(k).value]));
+const blank = (state) => ({ state, id: 0, team: '', color: '' });
+let seats = [],
+  swapping = false,
+  picked = null,
+  busy = false;
+const moves = [],
+  redos = [];
+const classes = ['disabled', 'empty', 'disabled pillar', 'disabled vacant'];
+const statusNames = ['제외', '빈 좌석', '기둥', '빈 공간'];
+const pad = (n) => String(n).padStart(2, '0');
+const text = (id, value) => (by(id).textContent = value);
+let teacherView = false;
+const isTeacher = () => teacherView;
+const columns = () => Number(by('colCount').value) || 10;
+const rows = () => Number(by('rowCount').value) || 4;
+const readNumbers = (s) =>
+  s
+    .split(/[,\s]+/)
+    .map(Number)
+    .filter(Number.isInteger);
+function shuffle(items) {
+  for (let i = items.length - 1; i > 0; i--) {
+    const k = Math.floor(Math.random() * (i + 1));
+    [items[i], items[k]] = [items[k], items[i]];
+  }
+  return items;
+}
+function readLocal(key) {
+  try {
+    return JSON.parse(localStorage.getItem(key));
+  } catch {
+    return null;
+  }
+}
+function snapshot() {
+  return {
+    version: 1,
+    title: by('recordTitle').value.trim() || defaultTitle(),
+    date: new Date().toISOString(),
+    settings: Object.fromEntries(fields.map((k) => [k, by(k).value])),
+    showNames: by('showNames').checked,
+    ordered: orderMode === 'number',
+    orderMode,
+    directions: {...directions},
+    team: by('pairing').checked,
+    teacher: isTeacher(),
+    seats: seats.map((s) => ({ ...s })),
+  };
+}
+function saveData() {
+  const current = snapshot();
+  if (!valid(current)) return;
+  try {
+    localStorage.setItem(draftKey, JSON.stringify(current));
+    text("saveWarning", "");
+  } catch {
+    text("saveWarning", "자동 저장에 실패했어요. 파일로 저장해 주세요.");
+  }
+}
+function restore(d) {
+  if (!valid(d)) return notifyRecord('기록을 확인해 주세요.');
+  fields.forEach((k) => (by(k).value = d.settings[k]));
+  by('showNames').checked = d.showNames !== false;
+  for (const mode of ['number','name']) directions[mode]=d.directions?.[mode]==='desc'?'desc':'asc';
+  orderMode = ['random','name','number'].includes(d.orderMode) ? d.orderMode : d.ordered === true ? 'number' : 'random';
+  by('pairing').checked = d.team;
+  teacherView = d.teacher;
+  const colors = new Map();
+  seats = d.seats.map(({ state, id, team, color }) => {
+    if (team && !colors.has(team))
+      colors.set(team, palette.includes(color) ? color : palette[colors.size % palette.length]);
+    return { state, id, team, color: colors.get(team) || '' };
+  });
+  by('records').close();
+  editMode(false, true);
+  teamOptions();
+  saveData();
+}
+function resetRoom(current, width, teacher) {
+  const next = defaultSeats().map(blank), overflow = [];
+  (teacher ? current.slice().reverse() : current).forEach((seat,i) => {
+    if (!seat.id) return;
+    const col = i % width, target = Math.floor(i/width)*10+col;
+    if (col < 10 && next[target]?.state === 1) next[target] = {...seat,state:1};
+    else overflow.push(seat);
+  });
+  for (let i=0; i<next.length && overflow.length; i++)
+    if (next[i].state===1 && !next[i].id) next[i]={...overflow.shift(),state:1};
+  if (overflow.length) return null;
+  return teacher ? next.reverse() : next;
+}
+function applyReset() {
+  const scope = document.querySelector('input[name=scope]:checked').value;
+  if (scope==='all') return resetLayout();
+  if (scope==='results') seats=seats.map(s=>blank(s.state));
+  else {
+    const next=resetRoom(seats,columns(),teacherView);
+    if (!next) return text('resetError','기본 교실은 40석이에요. 배정 결과를 먼저 초기화해 주세요.');
+    seats=next;
+    for (const k of ['colCount','rowCount','aisle']) by(k).value=defaults[k];
+  }
+  editMode(false,true);
+  teamOptions();
+  saveData();
+  by('resetDialog').close();
+}
+function resetLayout() {
+  restore({
+    version: 1,
+    date: new Date().toISOString(),
+    title: '기본 배치',
+    settings: defaults,
+    showNames: false,
+    teacher: false,
+    team: false,
+    seats: defaultSeats().map(blank),
+  });
+  by('resetDialog').close();
+}
+function gaps() {
+  const n = columns();
+  return new Set(
+    readNumbers(walk.value)
+      .filter((x) => x > 0 && x < n)
+      .map((x) => (isTeacher() ? n - x : x)),
+  );
+}
+
+function defaultSeats() {
+  return Array(Number(defaults.colCount)*Number(defaults.rowCount)).fill(1);
+}
+
+// Only migrate the original, untouched 33-seat draft. Saved records keep their own layout.
+function originalEmptyDraft(d) {
+  if (d.teacher || d.team || d.orderMode !== 'random' || d.showNames !== true ||
+      Object.values(d.directions || {}).includes('desc') ||
+      !fields.every(k=>d.settings[k]===defaults[k])) return false;
+  const original=Array(40).fill(1);
+  original[26]=3;
+  original[27]=2;
+  for(const i of [30,31,37,38,39]) original[i]=0;
+  return d.seats.length===40 && d.seats.every((s,i)=>s.id===0 && !s.team && s.state===original[i]);
+}
+
+function valid(d) {
+  const f = d?.settings;
+  return (
+    d?.version === 1 &&
+    typeof d.title === 'string' &&
+    typeof d.date === 'string' &&
+    Number.isFinite(Date.parse(d.date)) &&
+    f &&
+    fields.every((k) => typeof f[k] === 'string') &&
+    ['studentCount', 'rowCount', 'colCount'].every((k) => Number.isInteger(+f[k]) && +f[k] > 0) &&
+    ['off', 'side', 'cross', 'all'].includes(f.rule) &&
+    ['auto', 'line', 'square'].includes(f.shape) &&
+    typeof d.team === 'boolean' &&
+    typeof d.teacher === 'boolean' &&
+    Array.isArray(d.seats) &&
+    d.seats.length === +f.rowCount * +f.colCount &&
+    d.seats.length <= 10000 &&
+    d.seats.every(
+      (s) =>
+        s &&
+        [0, 1, 2, 3].includes(s.state) &&
+        Number.isSafeInteger(s.id) &&
+        s.id >= 0 &&
+        typeof s.team === 'string' &&
+        typeof s.color === 'string' &&
+        /^(?:[0-9a-f]{6})?$/i.test(s.color),
+    )
+  );
+}
+
+function names() {
+  if (!by("showNames").checked) return {};
+  let map = {};
+  roster.value.split(/\r?\n/).forEach((line, i) => {
+    let m = line.trim().match(/^(\d+)[번.,\s]+(.*)$/);
+    if (/^\d+[번.,]?\s*$/.test(line.trim())) return;
+    if (line.trim()) map[m ? +m[1] : i + 1] = m ? m[2].trim() : line.trim();
+  });
+  return map;
+}
+
+// 팀 구성과 배치 조건 검사
+const palette = [
+  'FFDC79',
+  'AACBB7',
+  'E3E3E3',
+  'F3B619',
+  'DDEBDB',
+  'B4B4B4',
+  'FFF0BD',
+  '82B39C',
+  'FAFAFA',
+  'FDCB3C',
+  'D7D7D7',
+];
+let orderMode = 'random';
+const directions={number:'asc',name:'asc'};
+for(const dir of ['asc','desc']){
+  by(dir).onclick=()=>{
+    if(orderMode==='random')return;
+    directions[orderMode]=dir;
+    teamOptions();
+    saveData();
+  };
+}
+const orderLabels = {random:'랜덤', number:'번호순', name:'이름순'};
+for (const key of Object.keys(orderLabels)) {
+  by(key+'Order').onclick = () => {
+    orderMode = key;
+    teamOptions();
+    saveData();
+  };
+}
+function teamOptions() {
+  for (const key of Object.keys(orderLabels))
+    by(key+'Order').setAttribute('aria-pressed', key===orderMode);
+  const sorted = orderMode !== 'random';
+  for (const key of ['pairOption','ruleOption','ruleHelp']) by(key).hidden = sorted;
+  by('orderHelp').hidden = by('sortBar').hidden = !sorted;
+  for(const dir of ['asc','desc']) by(dir).setAttribute('aria-pressed',directions[orderMode]===dir);
+  text('btnGenerate', orderLabels[orderMode]+' 자리 배치');
+  text('quickGenerate',by('btnGenerate').textContent);
+  if (sorted) {
+    by('teamFields').hidden = true;
+    const nameMode = orderMode === 'name';
+    const reverse = directions[orderMode]==='desc';
+    const desc = nameMode ? (reverse?'하 → 가':'가 → 하') : (reverse?'큰 번호부터':'작은 번호부터');
+    text('orderHelp',nameMode && !by('showNames').checked
+      ? '참여 명단에서 이름 명단을 켜고 이름을 입력하세요.'
+      : (nameMode ? desc+' 순서로' : desc)+' 앞줄 왼쪽에서 오른쪽으로 배치합니다.'+
+        (nameMode ? ' 동명이인은 번호순으로, 이름이 없는 학생은 마지막에 배치합니다.' : ''));
+    return;
+  }
+  by('teamFields').hidden = !by('pairing').checked;
+  updateTeamStatus();
+}
+function explainIssue(message) {
+  by('issueTitle').textContent = orderMode === 'random' && by('pairing').checked
+    ? '팀 배치를 진행하지 못했어요'
+    : '자리 배치를 진행하지 못했어요';
+  by('issueText').textContent =
+    message + (box.querySelector('.confirmed') ? '\n\n기존 배치는 그대로 유지됩니다.' : '');
+  by('issueDialog').showModal();
+}
+function updateTeamStatus() {
+  if (!by('pairing').checked) return;
+  const count = +by('studentCount').value,
+    el = by('teamStatus');
+  const excluded = new Set(readNumbers(by('excludeStudents').value));
+  try {
+    if (!Number.isInteger(count) || count < 1 || count > 10000)
+      throw Error('총 학생 수를 확인해 주세요.');
+    const numbers = Array.from({ length: count }, (_, i) => i + 1).filter(
+      (i) => !excluded.has(i),
+    );
+    const groups = parseGroups(numbers, excluded, count);
+    const teamed = groups.reduce((n, g) => n + g.members.length, 0);
+    el.textContent =
+      groups.length +
+      '팀 ' +
+      teamed +
+      '명 · 개별 배정 ' +
+      (numbers.length - teamed) +
+      '명 · 총 ' +
+      numbers.length +
+      '명';
+    el.style.color = '';
+  } catch (e) {
+    el.textContent = e.message;
+    el.style.color = '#ad351f';
+  }
+}
+function parseGroups(numbers, excluded, total) {
+  const seen = new Map(),
+    titles = new Set();
+  const groups = by('teams')
+    .value.trim()
+    .split(/\n/)
+    .filter((s) => s.trim())
+    .map((line, k) => {
+      const parts = line.split(/[:：]/),
+        title = parts.length === 1 ? k + 1 + '팀' : parts.shift().trim();
+      if (!title || titles.has(title) || parts.length !== 1)
+        throw Error(k + 1 + '번째 팀의 이름과 구분 기호를 확인하세요.');
+      titles.add(title);
+      const ids = parts[0]
+        .trim()
+        .split(/[,\s]+/)
+        .map(Number);
+      for (const id of ids) {
+        if (!Number.isInteger(id) || id < 1 || id > total)
+          throw Error(
+            title +
+              '에 잘못된 번호가 있어요. 총 학생 수가 ' +
+              total +
+              '명이므로 1~' +
+              total +
+              ' 사이의 번호만 입력하세요. 이름은 이름 명단에 적어주세요.',
+          );
+        if (seen.has(id))
+          throw Error(
+            id +
+              '번이 ' +
+              (seen.get(id) === title
+                ? title + ' 안에 두 번'
+                : seen.get(id) + '과 ' + title + '에 중복') +
+              ' 입력됐어요. 한 번만 남겨주세요.',
+          );
+        seen.set(id, title);
+      }
+      const members = ids.filter((i) => !excluded.has(i));
+      return { title, members, color: palette[k % palette.length] };
+    });
+  return groups.filter((g) => g.members.length);
+}
+function planSeats(numbers, groups, n, opts = {}) {
+  const available = seats.flatMap((s, i) => (s.state === 1 ? [i] : []));
+  const aisles = opts.aisles ?? gaps(),
+    rule = opts.rule ?? by('rule').value,
+    form = opts.form ?? by('shape').value;
+  const row = (i) => Math.floor(i / n),
+    col = (i) => i % n;
+  function neighbor(a, b, mode) {
+    if (mode === 'off') return false;
+    const dx = Math.abs(col(a) - col(b)),
+      dy = Math.abs(row(a) - row(b));
+    if (dx > 1 || dy > 1 || (dx && aisles.has(Math.max(col(a), col(b))))) return false;
+    return mode === 'side' ? dy === 0 : mode === 'cross' ? dx + dy === 1 : true;
+  }
+  const result = new Map(),
+    locations = new Map(),
+    deadline = performance.now() + (opts.test ? 240 : 1800);
+  function checkTime() {
+    if (performance.now() > deadline)
+      throw Error(
+        '배치 조합이 많아 1.8초 안에 탐색을 마치지 못했어요. 배치 가능 여부는 아직 확인되지 않았습니다. 다시 시도하거나 통로와 연속 번호 조건을 조정하세요.',
+      );
+  }
+  function fits(id, p) {
+    return [id - 1, id + 1].every((k) => !locations.has(k) || !neighbor(p, locations.get(k), rule));
+  }
+  function put(id, p, team) {
+    result.set(p, { id, team });
+    locations.set(id, p);
+  }
+  function undo(id, p) {
+    result.delete(p);
+    locations.delete(id);
+  }
+  if (!groups?.length) {
+    const places = shuffle(available);
+    if(rule==='off'){
+      numbers.forEach((id,i)=>result.set(places[i],{id,team:null}));
+      return result;
+    }
+    function assign(k) {
+      if (k === numbers.length) return true;
+      checkTime();
+      const start = Math.floor(Math.random() * places.length);
+      for (let i = 0; i < places.length; i++) {
+        const p = places[(start + i) % places.length],
+          id = numbers[k];
+        if (result.has(p) || !fits(id, p)) continue;
+        put(id, p, null);
+        if (assign(k + 1)) return true;
+        undo(id, p);
+      }
+      return false;
+    }
+    if (!assign(0))
+      throw Error('연속 번호를 피할 수 없어요. 인접 범위를 줄이거나 좌석을 늘려주세요.');
+    return result;
+  }
+  function fail(reason) {
+    if (opts.test) throw Error(reason);
+    const alternatives = [];
+    if (form !== 'auto') alternatives.push([{ form: 'auto' }, '팀 좌석 형태를 ‘자동’으로 변경']);
+    if (rule !== 'off')
+      alternatives.push([{ rule: 'off' }, '연속 번호 분리를 ‘사용 안 함’으로 변경']);
+    if (aisles.size > 1 && !isTeacher())
+      for (const gap of aisles) {
+        const rest = new Set(aisles);
+        rest.delete(gap);
+        alternatives.push([
+          { aisles: rest },
+          gap + '열 뒤에 실제 통로가 없다면 해당 통로 번호만 삭제',
+        ]);
+      }
+    if (aisles.size)
+      alternatives.push([{ aisles: new Set() }, '실제 통로가 없다면 통로 번호를 모두 삭제']);
+    for (const [options, text] of alternatives) {
+      try {
+        planSeats(numbers, groups, n, { test: true, ...options });
+      } catch {
+        continue;
+      }
+      throw Error(reason + '\n\n다음 설정으로 배치가 가능한 것을 확인했어요.\n' + text);
+    }
+    throw Error(reason + '\n\n팀별 인원, 통로와 기둥 위치, 좌석 형태를 함께 확인하세요.');
+  }
+  const unseen = new Set(available),
+    zones = [];
+  while (unseen.size) {
+    const stack = [unseen.values().next().value],
+      zone = [];
+    unseen.delete(stack[0]);
+    while (stack.length) {
+      const p = stack.pop();
+      zone.push(p);
+      for (const q of [p - 1, p + 1, p - n, p + n])
+        if (unseen.has(q) && neighbor(p, q, 'cross')) {
+          unseen.delete(q);
+          stack.push(q);
+        }
+    }
+    zones.push(zone);
+  }
+  const sizes = zones.map((z) => z.length).join(' / ') + '석';
+  const assigned = new Map();
+  for (const g of groups) for (const id of g.members) assigned.set(id, g);
+  const solo = numbers.filter((id) => !assigned.has(id));
+  const order = shuffle([...groups]).sort((a, b) => b.members.length - a.members.length);
+  const summary = order.map((g) => g.members.length + '명').join(' · ');
+  const openSet = new Set(available);
+  const links = new Map(
+    available.map((p) => [
+      p,
+      [p - 1, p + 1, p - n, p + n].filter((q) => openSet.has(q) && neighbor(p, q, 'cross')),
+    ]),
+  );
+  function parts(free) {
+    const unseen = new Set(free),
+      out = [];
+    while (unseen.size) {
+      const cells = [unseen.values().next().value];
+      unseen.delete(cells[0]);
+      for (const p of cells) for (const q of links.get(p)) if (unseen.delete(q)) cells.push(q);
+      out.push(cells);
+    }
+    return out;
+  }
+  // Check whether every remaining team can fit in one connected region.
+  const cache = new Map();
+  function canFit(k, counts) {
+    if (k === order.length) return true;
+    checkTime();
+    counts.sort((a, b) => b - a);
+    const key = k + ':' + counts.join(',');
+    if (cache.has(key)) return cache.get(key);
+    const need = order[k].members.length;
+    for (let i = 0; i < counts.length && counts[i] >= need; i++) {
+      if (i && counts[i] === counts[i - 1]) continue;
+      const next = counts.slice();
+      next[i] -= need;
+      if (canFit(k + 1, next)) {
+        cache.set(key, true);
+        return true;
+      }
+    }
+    cache.set(key, false);
+    return false;
+  }
+  if (
+    !canFit(
+      0,
+      zones.map((z) => z.length),
+    )
+  )
+    fail(
+      '통로와 제외된 자리를 기준으로 이어진 좌석은 ' +
+        sizes +
+        '입니다. 팀별 인원(' +
+        summary +
+        ')을 각 구역에 나눠 넣을 수 없어요. 개인 배정 ' +
+        solo.length +
+        '명은 남는 자리에 앉습니다.',
+    );
+  if (form === 'square' && order[0].members.length > 4)
+    fail(
+      order[0].title + '은 ' + order[0].members.length + '명이라 2×2 네 자리에 들어갈 수 없어요.',
+    );
+  // Generate connected shapes lazily so large teams do not require a precomputed list.
+  function* candidates(region, size) {
+    if (region.length < size) return;
+    if (region.length === size && form === 'auto') {
+      yield region;
+      return;
+    }
+    const allowed = new Set(region),
+      seen = new Set();
+    function* grow(cells) {
+      checkTime();
+      const key = cells.join(',');
+      if (seen.has(key)) return;
+      seen.add(key);
+      const h = new Set(cells.map(row)).size,
+        w = new Set(cells.map(col)).size;
+      if ((form === 'line' && w > 1 && h > 1) || (form === 'square' && (w > 2 || h > 2))) return;
+      if (cells.length === size) {
+        yield cells;
+        return;
+      }
+      const options = new Set();
+      for (const p of cells)
+        for (const q of links.get(p)) if (allowed.has(q) && !cells.includes(q)) options.add(q);
+      const score = (q) => links.get(q).filter((p) => cells.includes(p)).length;
+      for (const q of shuffle([...options]).sort((a, b) => score(b) - score(a)))
+        yield* grow([...cells, q].sort((a, b) => a - b));
+    }
+    for (const p of shuffle(region.slice())) yield* grow([p]);
+  }
+  const feasible = new Map();
+  function compatible(g, cells) {
+    if (rule === 'off') return true;
+    const ids = g.members.slice().sort((a, b) => a - b);
+    const key =
+      ids.map((id, k) => (k && id - ids[k - 1] === 1 ? 1 : 0)).join('') +
+      '|' +
+      cells.map((p) => p - cells[0]).join(',');
+    if (!feasible.has(key)) {
+      function arrange(left, prev, k) {
+        checkTime();
+        return (
+          !left.length ||
+          left.some(
+            (p) =>
+              (!k || ids[k] - ids[k - 1] !== 1 || !neighbor(prev, p, rule)) &&
+              arrange(
+                left.filter((q) => q !== p),
+                p,
+                k + 1,
+              ),
+          )
+        );
+      }
+      feasible.set(key, arrange(cells, null, 0));
+    }
+    return feasible.get(key);
+  }
+  for (const group of order) {
+    let any = false,
+      ok = false;
+    outer: for (const zone of zones)
+      for (const cells of candidates(zone, group.members.length)) {
+        any = true;
+        if (compatible(group, cells)) {
+          ok = true;
+          break outer;
+        }
+      }
+    if (!any)
+      fail(
+        group.title +
+          ' ' +
+          group.members.length +
+          '명이 선택한 형태로 함께 앉을 공간이 없어요. 구역별 좌석은 ' +
+          sizes +
+          '입니다.',
+      );
+    if (!ok)
+      fail(
+        group.title + '(' + group.members.join(', ') + ')이 함께 앉으면 연속 번호 분리 조건과 충돌해요.',
+      );
+  }
+  const blocks = new Map();
+  function fill(free) {
+    const choices = new Map(numbers.map((id) => [id, blocks.get(assigned.get(id)) || free]));
+    const pending = shuffle(numbers.slice());
+    function solve() {
+      checkTime();
+      if (locations.size === numbers.length) return true;
+      let id, opts;
+      for (const num of pending) {
+        if (locations.has(num)) continue;
+        const possible = choices.get(num).filter((p) => !result.has(p) && fits(num, p));
+        if (!possible.length) return false;
+        if (!opts || possible.length < opts.length) {
+          id = num;
+          opts = possible;
+        }
+      }
+      for (const p of shuffle(opts)) {
+        put(id, p, assigned.get(id) || null);
+        if (solve()) return true;
+        undo(id, p);
+      }
+      return false;
+    }
+    return solve();
+  }
+  function pack(k, free) {
+    checkTime();
+    if (k === order.length) return fill(free);
+    const regions = parts(free);
+    if (
+      !canFit(
+        k,
+        regions.map((z) => z.length),
+      )
+    )
+      return false;
+    const group = order[k],
+      size = group.members.length;
+    for (const region of shuffle(regions)) {
+      for (const cells of candidates(region, size)) {
+        if (!compatible(group, cells)) continue;
+        blocks.set(group, cells);
+        if (
+          pack(
+            k + 1,
+            free.filter((p) => !cells.includes(p)),
+          )
+        )
+          return true;
+        blocks.delete(group);
+      }
+    }
+    return false;
+  }
+  if (!pack(0, available))
+    fail(
+      '현재 좌석 형태와 통로에서 ' +
+        summary +
+        ' 팀과 개인 ' +
+        solo.length +
+        '명을 함께 배치할 수 없어요. 구역별 좌석은 ' +
+        sizes +
+        '입니다.' +
+        (rule === 'off' ? '' : ' 연속 번호 분리 조건은 개인과 팀 사이에도 적용됩니다.'),
+    );
+  return result;
+}
+
+// 도면과 좌석 편집
+function label(s, people) {
+  if (s.state !== 1) return ['×', '', '□', ''][s.state];
+  return s.id ? [pad(s.id), people[s.id]].filter(Boolean).join(' ') : '';
+}
+function tag(cls, value) {
+  const el = document.createElement('span');
+  el.className = cls;
+  el.textContent = value;
+  return el;
+}
+function updateCapacity(total) {
+  const n=Number(by('studentCount').value), el=by('capacity');
+  const excluded=new Set(readNumbers(by('excludeStudents').value).filter(i=>i>0 && i<=n));
+  const participants=n-excluded.size, delta=total-participants;
+  const invalid=!Number.isInteger(n)||n<1||n>10000;
+  el.dataset.level=invalid || !participants || delta<0 ? 'error' : delta ? 'extra' : 'ok';
+  el.textContent=invalid ? '학생 수를 확인해 주세요.' : !participants ? '배정 대상이 없어요.' :
+    '참여 '+participants+'명 · 가능 '+total+'석'+(delta>0?' · 잔여 '+delta+'석':delta<0?' · 부족 '+(-delta)+'석':'');
+}
+function render() {
+  roster.hidden = by('rosterSize').hidden = !by('showNames').checked;
+  const n = columns(),
+    r = rows(),
+    aisles = gaps(),
+    people = names();
+  const gx = Math.min(1.15, 18 / (n + aisles.size)),
+    gy = Math.min(8, 65 / r);
+  let unit = (100 - gx * (n + aisles.size - 1)) / (n + aisles.size * 0.42);
+  const area = by('plan'),
+    tracks = [],
+    cols = [],
+    rs = [];
+  area.classList.toggle('teacher', isTeacher());
+  for (let j = 1; j <= n; j++) {
+    tracks.push('minmax(0,1fr)');
+    const col = tag('', pad(isTeacher() ? n + 1 - j : j));
+    col.style.gridColumn = tracks.length;
+    cols.push(col);
+    if (aisles.has(j)) tracks.push('minmax(0,.42fr)');
+  }
+  for (let j = 0; j < r; j++) rs.push(tag('', pad(isTeacher() ? r - j : j + 1)));
+  by('colLabels').replaceChildren(...cols);
+  by('rowLabels').replaceChildren(...rs);
+  area.style.setProperty('--gx', gx + '%');
+  area.style.setProperty('--gy', gy + 'px');
+  area.style.setProperty('--cols', tracks.join(' '));
+  area.style.setProperty('--rows', 'repeat(' + r + ',minmax(0,1fr))');
+  area.style.setProperty(
+    '--grid-height',
+    'calc(' + (unit * r) / 1.85 + 'cqw + ' + gy * (r - 1) + 'px)',
+  );
+  const nodes = seats.map((s, i) => {
+    const b = document.createElement('button');
+    b.style.gridColumn = cols[i % n].style.gridColumn;
+    b.style.gridRow = Math.floor(i / n) + 1;
+    b.dataset.index = i;
+    b.className = 'seat ' + classes[s.state];
+    const position = isTeacher() ? seats.length - i - 1 : i;
+    const name = people[s.id];
+    if (s.state === 1 && s.id) {
+      b.className = 'seat confirmed';
+      if (s.team) {
+        b.style.setProperty('--tint', '#' + s.color);
+        b.dataset.team = s.team;
+        b.append(tag('team', s.team));
+      }
+      b.append(tag('number', pad(s.id)));
+      if (name) b.append(tag('name', name));
+    }
+    if (picked === i) b.classList.add('selected');
+    b.title =
+      Math.floor(position / n) +
+      1 +
+      '행 ' +
+      ((position % n) + 1) +
+      '열 · ' +
+      (s.state === 1 && s.id
+        ? [s.team, s.id + '번', name].filter(Boolean).join(' ')
+        : statusNames[s.state]);
+    b.setAttribute('aria-label', b.title);
+    return b;
+  });
+  box.replaceChildren(...nodes);
+  by('studentView').setAttribute('aria-pressed', !teacherView);
+  by('teacherView').setAttribute('aria-pressed', teacherView);
+  text('rosterSize', '총 ' + Object.keys(people).length + '명');
+  const open = seats.filter((s) => s.state === 1);
+  text('count', open.filter((s) => s.id).length + '명 배정 / ' + open.length + '석');
+  text('mobileCount',by('count').textContent);
+  sizeMap();
+  by('editHistory').hidden = !swapping;
+  by('undoSwap').disabled = !moves.length;
+  updateCapacity(open.length);
+  by('editSeats').setAttribute('aria-pressed', !swapping);
+  by('swap').setAttribute('aria-pressed', swapping);
+  by('redoSwap').disabled = !redos.length;
+}
+let noticeTimer;
+function swapNotice(message, detail = '') {
+  clearTimeout(noticeTimer);
+  by('toast').hidden = !message;
+  const notice = by('swapNotice');
+  notice.textContent = message;
+  if (!message) return;
+  if (detail) {
+    const note = document.createElement('small');
+    note.textContent = detail;
+    notice.append(note);
+  }
+  noticeTimer = setTimeout(() => swapNotice(''), 4000);
+}
+by('dismissToast').onclick = () => swapNotice('');
+function editMode(on, clear = false) {
+  swapNotice(on ? '교환할 두 좌석을 차례로 선택하세요.' : '',
+    '수동 교환에는 배치 조건이 적용되지 않아요.');
+  swapping = on;
+  picked = null;
+  if (clear) moves.length = redos.length = 0;
+  render();
+}
+// 같은 동작을 두 번 적용하면 이전 상태로 돌아간다.
+function applyEdit(edit) {
+  swapNotice('');
+  const { a, b } = edit;
+  if (b === undefined) {
+    [seats[a].state, edit.state] = [edit.state, seats[a].state];
+  } else {
+    [seats[a], seats[b]] = [seats[b], seats[a]];
+  }
+  picked = null;
+  render();
+  saveData();
+}
+function commitEdit(edit) {
+  redos.length = 0;
+  moves.push(edit);
+  applyEdit(edit);
+}
+function replay(from, to) {
+  if (!from.length) return;
+  const edit = from.pop();
+  to.push(edit);
+  applyEdit(edit);
+}
+function selectSeat(i) {
+  const seat = seats[i];
+  if (!swapping) {
+    commitEdit({ a: i, state: [2, 0, 3, 1][seat.state] });
+  } else if (seat.state !== 1) swapNotice('제외된 자리, 기둥, 빈 공간은 선택할 수 없어요.');
+  else if (picked === null || picked === i) {
+    picked = picked === i ? null : i;
+    swapNotice(picked === null ? '선택을 취소했어요.' : '두 번째 좌석을 선택하세요.',
+      picked === null ? '' : '같은 자리를 다시 누르면 취소돼요.');
+    render();
+  } else {
+    commitEdit({ a: picked, b: i });
+  }
+}
+function resizeGrid() {
+  if (
+    !by('colCount').checkValidity() ||
+    !by('rowCount').checkValidity() ||
+    !by('colCount').value ||
+    !by('rowCount').value ||
+    rows() * columns() > 10000
+  ) {
+    by('colCount').value = by('colCount').dataset.last;
+    by('rowCount').value = by('rowCount').dataset.last;
+    explainIssue('행과 열을 양의 정수로 입력하세요. 전체 자리는 10,000개까지 지원합니다.');
+    return;
+  }
+  seats = Array.from({ length: rows() * columns() }, () => blank(1));
+  editMode(false, true);
+  saveData();
+}
+function settings(on) {
+  by('controlPanel').classList.toggle('active', on);
+  const wasOpen=!by('shade').hidden;
+  by('shade').hidden = !on;
+  by('phoneSettings').setAttribute('aria-expanded',on);
+  document.querySelector('main').inert=on;
+  document.querySelector('header').inert=on;
+  if(on) by('close').focus();
+  else if(wasOpen && compact.matches) by('phoneSettings').focus();
+}
+async function generateSeats(approved = false) {
+  if (busy) return;
+  if (!approved && seats.some((s) => s.id)) {
+    text('shuffleTitle',orderMode==='random'?'랜덤으로 다시 배치할까요?':orderLabels[orderMode]+' · '+(directions[orderMode]==='desc'?'내림차순':'오름차순')+'으로 다시 배치할까요?');
+    by('shuffleDialog').showModal();
+    return;
+  }
+  const count = Number(by('studentCount').value);
+  if (!Number.isInteger(count) || count < 1 || count > 10000)
+    return explainIssue('학생 수를 확인해 주세요.');
+  const excluded = new Set(readNumbers(by('excludeStudents').value));
+  const numbers = Array.from({ length: count }, (_, i) => i + 1).filter(
+    (i) => !excluded.has(i),
+  );
+  const capacity = seats.filter((s) => s.state === 1).length;
+  if (!numbers.length) return explainIssue('배정 대상이 없습니다.');
+  if (numbers.length > capacity)
+    return explainIssue(
+      '배정 대상 ' +
+        numbers.length +
+        '명, 가능한 좌석 ' +
+        capacity +
+        '개입니다. ' +
+        (numbers.length - capacity) +
+        '석이 더 필요해요.',
+    );
+  let plan;
+  try {
+    if (orderMode !== 'random') {
+      if (orderMode === 'name') {
+        const rosterMap=names();
+        if (!numbers.some(id=>rosterMap[id]))
+          return explainIssue('참여 명단에서 이름 명단을 켜고 배정할 학생의 이름을 입력하세요.');
+        const ko=new Intl.Collator('ko-KR',{numeric:true});
+        numbers.sort((a,b)=>{
+          const x=rosterMap[a], y=rosterMap[b];
+          if (!x || !y) return Number(!!y)-Number(!!x) || a-b;
+          return (directions.name==='desc'?ko.compare(y,x):ko.compare(x,y)) || a-b;
+        });
+      } else if(directions.number==='desc') numbers.reverse();
+      plan = new Map();
+      for (let k=0; k<seats.length && plan.size<numbers.length; k++) {
+        const index = isTeacher() ? seats.length-1-k : k;
+        if (seats[index].state === 1) plan.set(index, {id:numbers[plan.size]});
+      }
+    } else {
+      const groups = by('pairing').checked ? parseGroups(numbers, excluded, count) : null;
+      plan = planSeats(numbers, groups, columns());
+    }
+  } catch (e) {
+    explainIssue(e.message);
+    return;
+  }
+  settings(false);
+  busy = true;
+  const surfaces = [by('workspace'), document.querySelector('header')];
+  surfaces.forEach((el) => (el.inert = true));
+  try {
+    if (orderMode === 'random' && plan.size <= 200 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      for (let step = 0; step < 6; step++) {
+        const spinning = shuffle([...numbers]);
+        for (const i of plan.keys())
+          box.children[i].replaceChildren(tag('number', pad(spinning.pop())));
+        await new Promise((resolve) => setTimeout(resolve, 45 + step * 12));
+      }
+    }
+    seats = seats.map(({ state }, i) => {
+      const entry = plan.get(i);
+      return entry
+        ? { state, id: entry.id, team: entry.team?.title || '', color: entry.team?.color || '' }
+        : blank(state);
+    });
+    editMode(false, true);
+    saveData();
+  } finally {
+    surfaces.forEach((el) => (el.inert = false));
+    busy = false;
+  }
+}
+
+// 배치 기록 · JSON 형식 v1
+function defaultTitle() {
+  return (
+    new Date().toLocaleString('ko-KR', {
+      month: 'long',
+      day: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+    }) + ' 배치'
+  );
+}
+function notifyRecord(text) {
+  by('recordNote').textContent = text;
+}
+function readRecords() {
+  try {
+    return JSON.parse(localStorage.getItem(recordKey) || '[]').filter(valid);
+  } catch {
+    return [];
+  }
+}
+function writeRecords(list) {
+  try {
+    localStorage.setItem(recordKey, JSON.stringify(list));
+    renderRecords();
+    return true;
+  } catch {
+    notifyRecord('브라우저에 저장할 수 없어요. 현재 배치를 파일로 저장해 주세요.');
+    return false;
+  }
+}
+function exportRecord(d) {
+  if (!valid(d)) return notifyRecord('학생 수와 행·열 입력을 확인해 주세요.');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(d)], { type: 'application/json' }));
+  a.download = d.title.replace(/[^가-힣a-zA-Z0-9 _-]/g, '_') + '.json';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
+function askRecord(text, action) {
+  by('confirmText').textContent = text;
+  by('acceptRecord').onclick = () => {
+    by('recordConfirm').close();
+    action();
+  };
+  by('recordConfirm').showModal();
+}
+function loadRecord(d) {
+  askRecord('‘' + d.title + '’ 배치를 열까요? 저장하지 않은 현재 배치는 사라집니다.', () =>
+    restore(d),
+  );
+}
+function renderRecords() {
+  const list = readRecords(),
+    root = by('recordList');
+  root.replaceChildren();
+  if (!list.length) root.textContent = '저장된 기록이 없습니다.';
+  for (const d of list) {
+    const row = document.createElement('div'),
+      info = document.createElement('div'),
+      title = document.createElement('b'),
+      meta = document.createElement('small');
+    title.textContent = d.title;
+    meta.textContent =
+      new Date(d.date).toLocaleString('ko-KR') +
+      ' · ' +
+      d.settings.colCount +
+      '열 × ' +
+      d.settings.rowCount +
+      '행 · ' +
+      d.seats.filter((s) => s.state === 1 && s.id).length +
+      '명';
+    info.append(title, meta);
+    row.append(info);
+    for (const [text, fn] of [
+      ['열기', () => loadRecord(d)],
+      ['파일 저장', () => exportRecord(d)],
+      [
+        '삭제',
+        () =>
+          askRecord('‘' + d.title + '’ 기록을 삭제할까요?', () => {
+            if (writeRecords(readRecords().filter((item) => item.date !== d.date)))
+              notifyRecord('기록을 삭제했어요.');
+          }),
+      ],
+    ]) {
+      const b = document.createElement('button');
+      b.textContent = text;
+      b.onclick = fn;
+      row.append(b);
+    }
+    root.append(row);
+  }
+}
+by('openRecords').onclick = () => {
+  editMode(false);
+  by('recordTitle').value = '';
+  by('recordTitle').placeholder = defaultTitle();
+  notifyRecord('');
+  renderRecords();
+  by('records').showModal();
+};
+by('saveRecord').onclick = () => {
+  const d = snapshot();
+  if (!valid(d)) return notifyRecord('학생 수와 행·열 입력을 확인해 주세요.');
+  if (writeRecords([d, ...readRecords()])) {
+    notifyRecord('‘' + d.title + '’ 기록을 저장했어요.');
+    by('recordTitle').value = '';
+  }
+};
+by('importRecord').onchange = async (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  e.target.value = '';
+  try {
+    if (file.size > 5000000) throw Error();
+    const d = JSON.parse(await file.text());
+    if (!valid(d)) throw Error();
+    loadRecord(d);
+  } catch {
+    notifyRecord('이 앱에서 저장한 JSON 파일을 선택해 주세요.');
+  }
+};
+
+// A4 가로 엑셀 내보내기
+async function downloadExcel() {
+  const book = new ExcelJS.Workbook(),
+    sheet = book.addWorksheet('자리표', {
+      pageSetup: {
+        orientation: 'landscape',
+        paperSize: 9,
+        fitToPage: true,
+        fitToWidth: 1,
+        fitToHeight: 1,
+      },
+    });
+  let g = gaps(),
+    n = +by('colCount').value,
+    r = +by('rowCount').value,
+    t = isTeacher();
+  if (!n || !r) return alert('행과 열을 확인해 주세요.');
+  let last = n + g.size,
+    board = t ? r + 1 : 1;
+  const widths=[];
+  for (let j=1;j<=n;j++) { widths.push(23); if(g.has(j)) widths.push(5); }
+  const third=widths.reduce((sum,w)=>sum+w,0)/3;
+  function boundary(target,min,max) {
+    let total=0, best=min, error=Infinity;
+    for(let i=1;i<=max;i++) {
+      total+=widths[i-1];
+      if(i>=min && Math.abs(total-target)<error) { best=i; error=Math.abs(total-target); }
+    }
+    return best;
+  }
+  const left=last>=3 ? boundary(third,1,last-2) : 0;
+  const right=last>=3 ? boundary(2*third,left+1,last-1) : last;
+  function put(y, x, value, bg, fg, size) {
+    let c = sheet.getCell(y, x);
+    c.value = value;
+    c.font = { name: 'Pretendard', bold: true, size, color: { argb: 'FF' + fg } };
+    c.alignment = { horizontal: 'center', vertical: 'middle', wrapText: true };
+    c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF' + bg } };
+    let edge = { style: 'thin', color: { argb: 'FFB4B4B4' } };
+    c.border = { top: edge, bottom: edge, left: edge, right: edge };
+  }
+  const people=names();
+  sheet.getRow(board).height = 32;
+  if (left+1<right) sheet.mergeCells(board,left+1,board,right);
+  put(board,left+1,'선생님','016837','FFFFFF',12);
+  for (let i = 0; i < r; i++) {
+    let y = i + (t ? 1 : 2),
+      x = 1;
+    sheet.getRow(y).height = 62;
+    for (let j = 1; j <= n; j++) {
+      let s = seats[i * n + j - 1],
+        v = label(s, people);
+      sheet.getColumn(x).width = 23;
+      if (v === '□') {
+        let c = sheet.getCell(y, x++);
+        c.value = v;
+        c.font = { name: 'Pretendard', size: 28, bold: true, color: { argb: 'FF797979' } };
+        c.alignment = { horizontal: 'center', vertical: 'middle' };
+      } else if (s.state === 3) x++;
+      else if (s.team && s.state === 1) put(y, x++, s.team + '\n' + v, s.color, '1E1E1E', 12);
+      else put(y, x++, v.replace('  |  ', '\n'), v === '×' ? 'EFEFEF' : 'FFFAE6', '016837', 12);
+      if (g.has(j)) sheet.getColumn(x++).width = 5;
+    }
+  }
+  let a = document.createElement('a');
+  a.href = URL.createObjectURL(
+    new Blob([await book.xlsx.writeBuffer()], {
+      type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+    }),
+  );
+  a.download = '자리배치도.xlsx';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+}
+
+// 화면 이벤트와 시작 상태
+by('reset').onclick = () => {
+  document.querySelector('input[value=results]').checked=true;
+  text('resetError','');
+  by('resetDialog').showModal();
+};
+by('resetDialog').onchange=()=>text('resetError','');
+by('applyReset').onclick=applyReset;
+const menuButton=by('exportBtn'), exportList=by('exportList');
+function setExport(open) {
+  exportList.hidden=!open;
+  menuButton.setAttribute('aria-expanded',open);
+}
+menuButton.onclick=()=>setExport(exportList.hidden);
+document.addEventListener('click',e=>{
+  if (!menuButton.contains(e.target)) setExport(false);
+});
+document.addEventListener('focusin',e=>{
+  if (!exportList.contains(e.target) && e.target!==menuButton) setExport(false);
+});
+by('editSeats').onclick=()=>editMode(false);
+by('settings').onclick = () => settings(true);
+by('close').onclick = by('shade').onclick = () => settings(false);
+
+by('swap').onclick = () => editMode(true);
+by('undoSwap').onclick = () => replay(moves, redos);
+by('redoSwap').onclick = () => replay(redos, moves);
+by('btnGenerate').onclick = () => generateSeats();
+by('excel').onclick = async () => {
+  const btn=by('excel');
+  if(btn.disabled) return;
+  btn.disabled=true;
+  try {
+    if(!window.ExcelJS) {
+      swapNotice('엑셀 내보내기를 준비하고 있어요.');
+      await new Promise((resolve,reject)=>{
+        const script=document.createElement('script');
+        script.src='./excel-v1.js';
+        script.onload=resolve;
+        script.onerror=reject;
+        document.head.append(script);
+      });
+    }
+    await downloadExcel();
+    swapNotice('');
+  } catch {
+    swapNotice('엑셀 파일을 만들지 못했어요. 연결을 확인한 뒤 다시 시도해 주세요.');
+  } finally { btn.disabled=false; }
+};
+by('pdf').onclick = () => {
+  setExport(false);
+  settings(false);
+  window.print();
+};
+by('studentView').onclick = () => setView(false);
+by('teacherView').onclick = () => setView(true);
+function setView(next) {
+  if (teacherView === next) return;
+  teacherView = next;
+  seats.reverse();
+  editMode(false, true);
+  saveData();
+}
+box.onclick = (e) => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  const i = Number(b.dataset.index);
+  selectSeat(i);
+  if (!e.detail) box.children[i].focus();
+};
+document.addEventListener('keydown', (e) => {
+  if (e.key==='Escape' && !exportList.hidden) {
+    setExport(false);
+    menuButton.focus();
+    return;
+  }
+  if (e.key === 'Escape' && !document.querySelector('dialog[open]') && !busy) {
+    settings(false);
+    editMode(false);
+  }
+});
+for (const key of ['rowCount', 'colCount']) {
+  const el = by(key);
+  el.onfocus = () => (el.dataset.last = el.value);
+  el.onchange = resizeGrid;
+}
+for (const key of [
+  'names',
+  'aisle',
+  'teams',
+  'studentCount',
+  'shape',
+  'rule',
+  'excludeStudents',
+  'pairing',
+  'showNames',
+]) {
+  by(key).oninput = () => {
+    if(key==='pairing'||key==='showNames') teamOptions();
+    else if(['teams','studentCount','excludeStudents'].includes(key)) updateTeamStatus();
+    if(key==='aisle'||key==='showNames'||key==='names') render();
+    else if(key==='studentCount'||key==='excludeStudents') updateCapacity(seats.filter(s=>s.state===1).length);
+    saveData();
+  };
+}
+const compact = matchMedia('(max-width:950px)');
+const mapView = by('mapViewport');
+let zoomStep=0;
+function sizeMap(){
+  const plan=by('plan');
+  if(!compact.matches){
+    if(!by('shade').hidden) settings(false);
+    return;
+  }
+  const w=mapView.clientWidth,h=mapView.clientHeight;
+  if(!w || !h) return;
+  const short=matchMedia('(max-height:550px)').matches;
+  const factor=[0,1,1.35,1.8][zoomStep];
+  const units=columns()+gaps().size*.42;
+  const target=factor ? Math.max(w*(1+zoomStep*.18), units*72*factor+36) : w;
+  const tall=factor ? Math.max(h,rows()*68*factor+(short?90:144)) : h;
+  plan.style.setProperty('--plan-width',Math.round(target)+'px');
+  plan.style.setProperty('--plan-height',Math.round(tall)+'px');
+  plan.style.setProperty('--map-max', Math.ceil(rows()*(factor?72*factor:74))+'px');
+  by('zoomOut').disabled=zoomStep===0;
+  by('zoomIn').disabled=zoomStep===3;
+  text('fitMap',zoomStep?'전체 보기':'화면 맞춤');
+}
+function zoomMap(step){
+  const x=(mapView.scrollLeft+mapView.clientWidth/2)/mapView.scrollWidth;
+  const y=(mapView.scrollTop+mapView.clientHeight/2)/mapView.scrollHeight;
+  zoomStep=Math.max(0,Math.min(3,step));
+  sizeMap();
+  mapView.scrollLeft=zoomStep ? x*mapView.scrollWidth-mapView.clientWidth/2 : 0;
+  mapView.scrollTop=zoomStep ? y*mapView.scrollHeight-mapView.clientHeight/2 : 0;
+}
+by('zoomIn').onclick=()=>zoomMap(zoomStep+1);
+by('zoomOut').onclick=()=>zoomMap(zoomStep-1);
+by('fitMap').onclick=()=>zoomMap(0);
+by('quickGenerate').onclick=()=>generateSeats();
+by('phoneSettings').onclick=()=>settings(true);
+window.addEventListener('resize',sizeMap);
+if ('ResizeObserver' in window) new ResizeObserver(sizeMap).observe(mapView);
+
+const initial = readLocal(draftKey);
+if (valid(initial) && !originalEmptyDraft(initial)) restore(initial);
+else resetLayout();
+</script>
+  <!--Copyright (c) 2021, Kil Hyung-jin (https://github.com/orioncactus/pretendard),
+with Reserved Font Name Pretendard.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.-->
+<script>
+if ('serviceWorker' in navigator && location.protocol==='https:') {
+ navigator.serviceWorker.register('./sw.js').catch(()=>{by('saveWarning').textContent='오프라인 준비에 실패했습니다. 네트워크를 확인하세요.'});
+}
+</script><script>
+{
+ const panel=document.querySelector('#controlPanel .scroll');
+ const alignReset=()=>panel.parentElement.style.setProperty('--scroll-width',(panel.offsetWidth-panel.clientWidth)+'px');
+ alignReset();
+ if(window.ResizeObserver)new ResizeObserver(alignReset).observe(panel);
+}
+</script>
+</body>
+</html>

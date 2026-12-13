@@ -1,0 +1,15 @@
+# Deny new files by default, including local exports, credentials and backups.
+/*
+!/.gitignore
+!/README.md
+!/index.html
+!/manifest.webmanifest
+!/sw.js
+!/icon-180.png
+!/icon-192.png
+!/icon-512.png
+!/pretendard-v1.woff2
+!/excel-v1.js
+!/.githooks/
+/.githooks/*
+!/.githooks/pre-commit
