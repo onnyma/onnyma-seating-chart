@@ -3,28 +3,15 @@
 import re
 import subprocess
 import sys
-from html.parser import HTMLParser
-
-allowed = set(""".gitignore .githooks/pre-commit README.md index.html sw.js
-manifest.webmanifest excel-v1.js pretendard-v1.woff2 icon-180.png icon-192.png icon-512.png""".split())
 
 def git(*args):
     return subprocess.check_output(["git", *args])
 
-class BlankRoster(HTMLParser):
-    active = False
-
-    def handle_starttag(self, tag, attrs):
-        if tag == "textarea":
-            self.active = True
-
-    def handle_data(self, data):
-        if self.active and data.strip():
-            sys.exit("Remove prefilled data from text areas.")
-
-    def handle_endtag(self, tag):
-        if tag == "textarea":
-            self.active = False
+# Only exact, reviewed file paths in the staged allowlist can be committed.
+allowed = set()
+for line in git("show", ":.gitignore").decode().splitlines():
+    if line.startswith("!/") and not line.endswith("/") and not re.search(r"[?*\[\]]", line):
+        allowed.add(line[2:])
 
 for entry in git("ls-files", "--stage", "-z").split(b"\0"):
     if not entry:
@@ -38,7 +25,11 @@ for entry in git("ls-files", "--stage", "-z").split(b"\0"):
             sys.exit("Check asset format.")
         continue
     text = data.decode("utf-8")
-    if path == "index.html":
-        BlankRoster().feed(text)
+    if path.endswith(".tsx"):
+        for attrs, body in re.findall(r"<textarea\b([^>]*)>(.*?)</textarea>", text, re.S):
+            if body.strip() or re.search(r"\b(defaultValue|value)\s*=", attrs):
+                sys.exit("Remove prefilled text area data.")
+        if re.search(r"<textarea\b[^>]*\b(defaultValue|value)\s*=", text, re.S):
+            sys.exit("Check text area defaults.")
     if re.search(r"(?i)j[a]du|자[두]|gh[pousr]_[a-z0-9]{20,}|github_pat_[a-z0-9_]{20,}|AKIA[A-Z0-9]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----|sk-[a-z0-9_-]{24,}|(?<!\d)010[- ]?\d{4}[- ]?\d{4}(?!\d)", text):
         sys.exit("Check staged text for private content.")

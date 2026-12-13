@@ -2,7 +2,7 @@
   "name": "자리 배치도",
   "short_name": "자리 배치도",
   "lang": "ko",
-  "start_url": "./index.html",
+  "start_url": "/",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f0f6f4",

@@ -1,0 +1,897 @@
+#confirmText {
+  margin: 0 0 26px;
+}
+#records > .recActions:first-of-type + p,
+dialog > h3 + p,
+#resetDialog > h3 + label {
+  margin-top: 0;
+}
+@media screen {
+  :root {
+    --green: #006b46;
+    --accent: var(--green);
+    --ink: #162a24;
+    --sub: #606e69;
+    --rule: #dfe5e3;
+    --soft: #f2f4f5;
+    --line: #c5cfcb;
+    --gold: #ffcc43;
+    --fill: #e7f6ed;
+    --pad: clamp(18px, 2vw, 32px);
+  }
+  body {
+    background:
+      radial-gradient(ellipse at 100% 0, #fff4cc, transparent 34%),
+      radial-gradient(ellipse at 28% 0, #dcf3e9, transparent 45%), #f1f3f6;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  header,
+  dialog,
+  #toast,
+  #exportList {
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(26px) saturate(160%);
+    -webkit-backdrop-filter: blur(26px) saturate(160%);
+  }
+  header {
+    border-bottom: 1px solid #132d2012;
+    position: relative;
+    z-index: 4;
+  }
+  header .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: none;
+    color: #112c21;
+    font-weight: 750;
+  }
+  .brandIcon {
+    background: var(--gold);
+    border-radius: 11px;
+    width: 35px;
+    height: 35px;
+    padding: 7px;
+    color: #005539;
+    box-shadow:
+      inset 0 1px 2px #fff9,
+      0 2px 5px #62490012;
+  }
+  button {
+    border-radius: 11px;
+    transition:
+      background 0.16s,
+      box-shadow 0.16s,
+      transform 0.16s;
+  }
+  button:enabled:active {
+    transform: scale(0.97);
+  }
+  #openRecords,
+  #exportBtn {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    border: none;
+    border-radius: 50px;
+    background: var(--green);
+    color: white;
+    padding: 10px 16px;
+    box-shadow: 0 2px 4px #00482514;
+  }
+  #openRecords:hover,
+  #exportBtn:hover,
+  #btnGenerate:hover {
+    background: #005739;
+  }
+  #exportList {
+    border-radius: 17px;
+    border-color: #fff9;
+    box-shadow: 0 10px 35px #1b312526;
+  }
+  #exportList button {
+    border-radius: 12px;
+  }
+  #workspace {
+    grid-template-columns: clamp(314px, 25vw, 390px) minmax(0, 1fr);
+  }
+  main,
+  .tools {
+    background: transparent;
+    border: 0;
+  }
+  aside {
+    background: #f1f2f7;
+    border-color: #15251c13;
+  }
+  .bar,
+  .actions {
+    background: transparent;
+    border: 0;
+  }
+  .bar h2 {
+    font-size: 20px;
+    letter-spacing: -0.04em;
+  }
+  #reset,
+  #close {
+    color: var(--green);
+    font-size: 14px;
+  }
+  .scroll {
+    padding-inline: calc(var(--pad) - 8px);
+    scrollbar-width: thin;
+    scrollbar-color: #c9d1ce transparent;
+  }
+  .scroll section {
+    border: 0;
+    background: white;
+    border-radius: 20px;
+    padding: 17px;
+    gap: 13px;
+    margin-bottom: 14px;
+    box-shadow: 0 1px 3px #1b362509;
+  }
+  .scroll h3 {
+    display: flex;
+    align-items: center;
+    letter-spacing: -0.03em;
+  }
+  #controlPanel h3 em {
+    display: inline-grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    background: #e4f4eb;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 750;
+    margin-right: 8px;
+  }
+  .scroll section:nth-child(2) em {
+    background: #fff1bf;
+    color: #835500;
+  }
+  .scroll input:not([type='checkbox']),
+  .scroll textarea,
+  .scroll select,
+  #records input {
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background-color: #f2f4f6;
+    padding: 9px 11px;
+    font-variant-numeric: tabular-nums;
+  }
+  .scroll textarea {
+    line-height: 1.55;
+  }
+  .scroll :is(input, textarea, select):focus-visible {
+    outline: 2px solid var(--green);
+    background-color: white;
+  }
+  .toggle {
+    align-items: center;
+  }
+  .toggle input {
+    width: 44px;
+    height: 26px;
+    background: #d9dde0;
+    transition: background 0.2s;
+  }
+  .toggle input:before {
+    width: 20px;
+    height: 20px;
+    box-shadow: 0 1px 4px #0003;
+    transition: transform 0.2s;
+  }
+  .toggle input:checked:before {
+    transform: translateX(18px);
+  }
+  .actions {
+    padding-block: 13px 19px;
+    border-top: 1px solid var(--rule);
+  }
+  #btnGenerate {
+    border-radius: 16px;
+    display: flex;
+    justify-content: center;
+    gap: 9px;
+    align-items: center;
+    box-shadow: 0 4px 12px #006b4620;
+  }
+  #btnGenerate svg {
+    color: #ffdc67;
+  }
+  .modes {
+    background: #182f2410;
+    border: none;
+    border-radius: 13px;
+    padding: 3px;
+  }
+  .modes button {
+    color: #42534c;
+    font-weight: 550;
+    border: 0;
+    border-radius: 10px;
+  }
+  .modes [aria-pressed='true'],
+  .modes [aria-pressed='true']:enabled:hover {
+    background: #fff;
+    color: #005b3d;
+    box-shadow:
+      0 1px 4px #1a312423,
+      0 0 0 1px #20372b08;
+    font-weight: 700;
+  }
+  .drawing {
+    padding-top: 2px;
+  }
+  .sheet {
+    border-radius: 26px;
+    border: 1px solid #ffffffb3;
+    background: white;
+    box-shadow:
+      0 6px 28px #1436220a,
+      0 1px 4px #19362409;
+  }
+  .front > *,
+  .rear {
+    border-radius: 13px;
+    letter-spacing: -0.02em;
+  }
+  .front span {
+    background: #e6f4ee;
+    color: #006743;
+  }
+  .front strong {
+    background: #006b46;
+    color: white;
+  }
+  .rear {
+    border: 0;
+    background: #fff1bd;
+    color: #654b00;
+  }
+  .seat {
+    border-radius: clamp(7px, 1vw, 15px);
+    border-color: #d3ded9;
+    box-shadow: 0 2px 4px #1936280c;
+    background: #fbfcfc;
+  }
+  .seat.confirmed:not([data-team]) {
+    border-color: #bedfce;
+    background: #ecf8f2;
+    color: #143929;
+  }
+  .seat .number {
+    color: #006340;
+  }
+  .seat .name {
+    font-weight: 700;
+  }
+  .seat[data-team] .number {
+    color: inherit;
+  }
+  .seat.disabled {
+    box-shadow: none;
+  }
+  .seat.selected,
+  .seat.confirmed:not([data-team]).selected {
+    background: #fff3c8;
+    outline: 3px solid #efb700;
+  }
+  .legend span:before {
+    border-radius: 3px;
+  }
+  #count {
+    background: #eaf6ef;
+    border-radius: 22px;
+    padding: 6px 12px;
+  }
+  dialog {
+    border-radius: 25px;
+    border: 1px solid #fffd;
+    box-shadow: 0 26px 90px #0c2a2030;
+    background: #fffffff0;
+  }
+  dialog::backdrop,
+  #shade {
+    background: #0b201d4d;
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+  }
+  dialog .dialogClose {
+    border-radius: 50%;
+    background: #12291c0b;
+    width: 34px;
+    height: 34px;
+    top: 17px;
+    color: #54635b;
+  }
+  dialog h3 {
+    font-size: 19px;
+  }
+  #resetDialog label {
+    border-radius: 14px;
+  }
+  #toast {
+    background: #f5fff6ee;
+    border-radius: 21px;
+    z-index: 8;
+  }
+  @media (max-width: 950px) {
+    aside {
+      z-index: 7;
+    }
+    #shade {
+      z-index: 6;
+    }
+    #settings {
+      background: #e1f1ea;
+      border-radius: 24px;
+      margin-left: 5px;
+    }
+    nav {
+      gap: 4px;
+    }
+  }
+  @media (max-width: 670px) {
+    :root {
+      --pad: 10px;
+    }
+    .scroll {
+      padding-inline: 10px;
+    }
+    .brandIcon {
+      width: 26px;
+      height: 26px;
+      padding: 5px;
+      border-radius: 8px;
+    }
+    header .logo {
+      gap: 5px;
+      font-size: clamp(14px, 3.7vw, 19px);
+    }
+    #openRecords,
+    #exportBtn {
+      padding: 8px 9px;
+      font-size: 11px;
+      margin: 0;
+    }
+    nav svg {
+      display: none;
+    }
+    .sheet {
+      border-radius: 17px;
+    }
+    .front > *,
+    .rear {
+      border-radius: 8px;
+    }
+    #count {
+      padding: 2px 5px;
+    }
+    .seat {
+      border-radius: 5px;
+    }
+  }
+  @media (max-width: 460px) {
+    header {
+      flex-wrap: wrap;
+      height: 84px;
+      padding-inline: var(--pad);
+    }
+    header .logo {
+      width: 100%;
+      padding: 0;
+      line-height: 36px;
+      font-size: 17px;
+    }
+    nav {
+      width: 100%;
+      margin: 0;
+      gap: 6px;
+    }
+    #settings {
+      margin-left: auto;
+    }
+    #workspace {
+      height: calc(100dvh - 84px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      transition: none !important;
+    }
+  }
+}
+@media print {
+  .brandIcon {
+    display: none;
+  }
+}
+@media screen {
+  :root {
+    --glass-edge:
+      inset 0 1px 1px #fff, inset 1px 0 1px #ffffffbc, inset 0 -1px 1px #ffffff85,
+      inset -1px 0 1px #ffffff50;
+    --glass-depth: 0 12px 36px #17403112, 0 2px 5px #14402a0a;
+    --rule: #24544020;
+    --sub: #445e57;
+    --green: #005f40;
+    --accent: var(--green);
+  }
+  body {
+    background:
+      radial-gradient(ellipse 60% 82% at 101% -9%, #ffe28e 3%, #ffedabee 28%, transparent 72%),
+      radial-gradient(ellipse 42% 74% at 3% 0%, #a6e7cb, transparent 78%),
+      radial-gradient(ellipse 50% 68% at 80% 110%, #7cdac0, transparent 75%),
+      radial-gradient(ellipse 42% 52% at 15% 107%, #ffe9a6, transparent 78%),
+      linear-gradient(135deg, #dbf4ed, #e9f3fa 65%, #b6e2d9);
+    background-attachment: fixed;
+  }
+  header,
+  aside,
+  .sheet,
+  .scroll section,
+  .modes,
+  dialog,
+  #toast,
+  #exportList {
+    background: rgba(255, 255, 255, 0.43);
+    -webkit-backdrop-filter: blur(22px) saturate(145%);
+    backdrop-filter: blur(22px) saturate(145%);
+    box-shadow: var(--glass-edge), var(--glass-depth);
+    border: 0;
+  }
+  header {
+    background: #ffffff47;
+    box-shadow:
+      inset 0 -1px #ffffffbf,
+      0 2px 15px #284a3510;
+  }
+  header .logo {
+    color: #003f30;
+    letter-spacing: -0.045em;
+  }
+  #openRecords,
+  #exportBtn,
+  #btnGenerate {
+    border-radius: 999px;
+    background: linear-gradient(165deg, #14865c, #006647 65%, #007653);
+    box-shadow:
+      inset 0 1px 2px #ffffffb8,
+      inset 0 -2px 3px #00332242,
+      0 4px 11px #00463223;
+  }
+  #openRecords:hover,
+  #exportBtn:hover,
+  #btnGenerate:hover {
+    background: linear-gradient(145deg, #08764c, #004b36);
+  }
+  aside {
+    background: #ffffff30;
+    box-shadow: inset -1px 0 #ffffffa8;
+  }
+  .scroll section {
+    background: linear-gradient(135deg, #ffffffbd, #ffffff75);
+    border-radius: 23px;
+    box-shadow:
+      var(--glass-edge),
+      0 5px 12px #183d3109;
+  }
+  .scroll input:not([type='checkbox']),
+  .scroll textarea,
+  .scroll select,
+  #records input {
+    background-color: #f9fffd99;
+    border-color: #ffffffa1;
+    border-radius: 13px;
+    box-shadow:
+      inset 0 1px 3px #13392712,
+      0 1px 1px #ffffffac;
+  }
+  .toggle input {
+    box-shadow:
+      inset 0 1px 4px #13463425,
+      0 1px 2px #fff9;
+  }
+  .toggle input:before {
+    background: linear-gradient(145deg, white, #f6fffb);
+    box-shadow:
+      0 2px 5px #072d2352,
+      inset 0 0 2px white;
+  }
+  .actions {
+    border: 0;
+    box-shadow: inset 0 1px #ffffff9c;
+    background: #ffffff38;
+  }
+  .modes {
+    border-radius: 999px;
+    padding: 4px;
+    background: #ffffff42;
+    box-shadow:
+      var(--glass-edge),
+      0 3px 9px #2148370e;
+  }
+  .modes button,
+  .history button {
+    border-radius: 999px;
+  }
+  .modes [aria-pressed='true'],
+  .modes [aria-pressed='true']:enabled:hover {
+    background: linear-gradient(155deg, #fff, #ffffff9c);
+    box-shadow:
+      var(--glass-edge),
+      0 2px 7px #183e3023;
+    color: #004d36;
+  }
+  .sheet {
+    border-radius: 30px;
+    background: linear-gradient(120deg, #ffffffbd, #ffffff85 48%, #ffffff60);
+    box-shadow: var(--glass-edge), var(--glass-depth);
+  }
+  .front > *,
+  .rear,
+  #count {
+    border-radius: 999px;
+    box-shadow:
+      var(--glass-edge),
+      0 3px 9px #173d300d;
+  }
+  .front span,
+  #count {
+    background: #ffffff8f;
+    color: #005738;
+  }
+  .front strong {
+    background: linear-gradient(150deg, #178460, #00593f);
+  }
+  .rear {
+    background: linear-gradient(150deg, #fff5c8e8, #ffde81c9);
+    color: #604507;
+  }
+  .seat:not(.disabled) {
+    box-shadow:
+      var(--glass-edge),
+      0 3px 7px #0d433014;
+    border-color: #ffffffcc;
+    background-color: #ffffffdc;
+  }
+  .seat.confirmed:not([data-team]) {
+    background: #f8fffc;
+    color: #113329;
+    border-color: #bbdfd2;
+  }
+  .seat[data-team] {
+    background: var(--tint);
+  }
+  .seat.disabled:not(.pillar):not(.vacant) {
+    background: #365e5010;
+    border-color: #829d93;
+  }
+  .seat:enabled:hover,
+  .seat.confirmed:not([data-team]):hover,
+  .seat.selected,
+  .seat.confirmed:not([data-team]).selected {
+    background: #fff1bc;
+    outline: 2px solid #edb222;
+  }
+  .legend span:before {
+    border-color: #738d84;
+  }
+  #exportList,
+  dialog,
+  #toast {
+    background: #fafffbe6;
+    box-shadow:
+      var(--glass-edge),
+      0 18px 52px #0b372e29;
+  }
+  #exportList {
+    min-width: 164px;
+  }
+  dialog::backdrop,
+  #shade {
+    background: #102f2938;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  @media (max-width: 950px) {
+    aside {
+      background: #eef9f6eb;
+    }
+  }
+  @media (max-width: 670px) {
+    .sheet {
+      border-radius: 19px;
+    }
+    .modes {
+      padding: 3px;
+    }
+    .front > *,
+    .rear {
+      border-radius: 10px;
+    }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    header,
+    aside,
+    .sheet,
+    .scroll section,
+    .modes,
+    dialog,
+    #toast,
+    #exportList {
+      background: #f8fcfa;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+  }
+}
+@media screen {
+  :root {
+    --text-secondary: #565e65;
+    --support-font: 'Pretendard', sans-serif;
+    --subheadline: 400 0.9375rem/1.4 var(--support-font);
+    --footnote: 400 0.8125rem/1.385 var(--support-font);
+    --caption: 400 0.75rem/1.334 var(--support-font);
+  }
+  dialog :is(#issueText, #shuffleDesc, #confirmText),
+  #recordNote,
+  #saveWarning {
+    font: var(--subheadline);
+    letter-spacing: -0.012em;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  #controlPanel :is(small, #teamStatus),
+  #resetDialog small,
+  #resetDialog > p,
+  #records > small,
+  #swapNotice small,
+  #resetDialog #resetError {
+    font: var(--footnote);
+    letter-spacing: -0.006em;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    text-wrap: pretty;
+  }
+  #controlPanel small,
+  #resetDialog small,
+  #resetDialog > p:not(#resetError),
+  #records > small,
+  #swapNotice small,
+  #teamStatus {
+    color: var(--text-secondary);
+  }
+
+  #resetDialog small,
+  #swapNotice small {
+    margin-top: 4px;
+  }
+
+  #recordList small,
+  #controlPanel #rosterSize,
+  .sheetFoot .cycle {
+    font: var(--caption);
+    letter-spacing: 0;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-secondary);
+  }
+  #controlPanel #rosterSize {
+    font-weight: 500;
+  }
+  #count,
+  #controlPanel #capacity {
+    font: var(--footnote);
+    font-weight: 600;
+    letter-spacing: -0.006em;
+    font-variant-numeric: tabular-nums;
+  }
+  @media (max-width: 620px) {
+    .sheetFoot .cycle,
+    #count {
+      font-size: 0.6875rem;
+      line-height: 1.18;
+    }
+  }
+  @media (max-width: 365px) {
+    .sheetFoot .cycle {
+      font-size: 0.625rem;
+    }
+  }
+}
+/* Match the preview's proportions on desktop screens. */
+@media screen and (min-width: 1200px) and (min-height: 600px) {
+  html:root body {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    zoom: 0.82;
+    --pad: 32px;
+  }
+  html:root header {
+    flex: none;
+  }
+  html:root #workspace {
+    flex: 1 1 0;
+    min-height: 0;
+    height: auto;
+    grid-template-columns: clamp(314px, 21.2%, 390px) minmax(0, 1fr);
+  }
+  html:root #plan {
+    gap: clamp(12px, 3.66vh, 32px);
+  }
+  html:root .front > *,
+  html:root .rear {
+    padding-block: clamp(6px, 1.58vh, 14px);
+    font-size: 16px;
+  }
+}
+#controlPanel #rosterSize,
+#controlPanel #teamStatus {
+  margin: 0;
+  font: var(--footnote);
+  font-weight: 600;
+  color: var(--green);
+  letter-spacing: -0.006em;
+  font-variant-numeric: tabular-nums;
+}
+
+#rosterSize[hidden] + small {
+  display: none;
+}
+@media screen {
+  :root {
+    --title2: 700 1.375rem/1.273 var(--support-font);
+    --title3: 600 1.25rem/1.25 var(--support-font);
+    --headline: 600 1.0625rem/1.295 var(--support-font);
+    --body-type: 400 1.0625rem/1.295 var(--support-font);
+    --subheadline: 400 0.9375rem/1.334 var(--support-font);
+    --footnote: 400 0.8125rem/1.385 var(--support-font);
+    --caption: 400 0.75rem/1.334 var(--support-font);
+    --section-gap: 20px;
+    --note-gap: 10px;
+  }
+  body,
+  button,
+  input,
+  select,
+  textarea {
+    font-family: var(--support-font);
+  }
+  @media (min-width: 671px) {
+    header .logo {
+      font: var(--title2);
+      letter-spacing: -0.025em;
+    }
+    #openRecords,
+    #exportBtn,
+    #exportList button {
+      font: var(--subheadline);
+      font-weight: 600;
+    }
+    .modes button {
+      font: var(--footnote);
+      font-weight: 500;
+    }
+    .modes button[aria-pressed='true'] {
+      font-weight: 600;
+    }
+  }
+  dialog h3 {
+    font: var(--title3);
+    letter-spacing: -0.02em;
+  }
+  .bar h2,
+  #controlPanel h3,
+  #btnGenerate,
+  dialog h4 {
+    font: var(--headline);
+    letter-spacing: -0.015em;
+  }
+  #controlPanel h3 em {
+    font: var(--caption);
+    font-weight: 800;
+  }
+  #controlPanel label,
+  #resetDialog label,
+  #records > p,
+  #toast {
+    font: var(--subheadline);
+    font-weight: 600;
+    letter-spacing: -0.012em;
+  }
+  #controlPanel :is(input:not([type='checkbox']), textarea, select),
+  #recordTitle {
+    font: var(--body-type);
+    letter-spacing: -0.012em;
+    margin-top: 8px;
+    font-variant-numeric: tabular-nums;
+  }
+  #controlPanel textarea {
+    line-height: 1.42;
+  }
+  #reset,
+  #close,
+  dialog button:not(.dialogClose) {
+    font: var(--subheadline);
+    font-weight: 500;
+  }
+  dialog button:is(.accent, .btn-primary) {
+    font-weight: 600;
+  }
+  #controlPanel .scroll section {
+    row-gap: 0;
+    padding-block: 20px;
+    margin-bottom: var(--section-gap);
+  }
+  #controlPanel .scroll section > * + *,
+  #teamFields > * + * {
+    margin-top: var(--section-gap);
+  }
+  #controlPanel #teamFields {
+    row-gap: 0;
+  }
+  #controlPanel .scroll #names {
+    margin-top: 10px;
+  }
+  #controlPanel .scroll :is(#rosterSize, #teamStatus) {
+    margin: 8px 0 0;
+    font: var(--footnote);
+    font-weight: 600;
+  }
+  #controlPanel .scroll section small,
+  #controlPanel #teamFields small {
+    margin: var(--note-gap) 0 0;
+    font: var(--footnote);
+    letter-spacing: 0;
+  }
+  #controlPanel .scroll :is(#rosterSize, #teamStatus) + small {
+    margin-top: 6px;
+  }
+  #resetDialog label small,
+  #swapNotice small {
+    margin-top: 8px;
+  }
+  #records > small {
+    margin-block: 16px;
+  }
+  #recordList small {
+    margin-top: 8px;
+  }
+  #capacity {
+    margin-bottom: 12px;
+  }
+  .seat .number {
+    font-family: var(--support-font);
+  }
+  .seat .name {
+    font-weight: 600;
+  }
+  @media (max-width: 390px) {
+    #controlPanel select {
+      font-size: 1rem;
+    }
+    dialog .recActions button {
+      font-size: 0.8125rem;
+    }
+  }
+}
+#orderModes button {
+  flex: 1;
+  font-size: 14px;
+  padding: 8px;
+}
+#controlPanel #orderHelp {
+  margin-top: 10px;
+}
+#orderModes button {
+  min-width: 0;
+  white-space: nowrap;
+  padding-inline: 3px;
+}
