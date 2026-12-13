@@ -48,3 +48,11 @@
 !/public/manifest.webmanifest
 !/public/pretendard-v1.woff2
 !/public/sw.js
+
+# Reviewed screenshots made with synthetic data
+!/docs/
+!/docs/screenshots/
+!/docs/screenshots/classroom.png
+!/docs/screenshots/teams.png
+!/docs/screenshots/mobile.png
+!/docs/screenshots/teacher.png
